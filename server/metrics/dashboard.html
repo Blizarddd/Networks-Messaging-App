@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSEN 503 — Live Server Metrics</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --border: #334155;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --green: #22c55e;
+            --amber: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--green);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+            .badge.offline {
+                background: rgba(245, 158, 11, 0.15);
+                color: var(--amber);
+            }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .label {
+            color: var(--muted);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+        }
+
+        .value {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 0.8rem;
+            margin-top: 6px;
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            overflow-x: auto;
+        }
+
+            .panel h2 {
+                font-size: 1.05rem;
+                margin-bottom: 12px;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .proto-pill {
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>CSEN 503 — Real-Time Server Metrics Dashboard</h1>
+            <div class="sub" id="uptimeText">Uptime: 0s</div>
+        </div>
+        <div class="badge" id="streamStatus">
+            <span class="dot"></span>
+            <span id="statusLabel">LIVE (1s SSE Stream)</span>
+        </div>
+    </header>
+
+    <section class="grid">
+        <div class="card">
+            <div class="label">Active Connections</div>
+            <div class="value" id="activeConnections">0</div>
+            <div class="sub" id="protoBreakdown">Proto A: 0 | Proto B: 0</div>
+        </div>
+        <div class="card">
+            <div class="label">Messages / Sec</div>
+            <div class="value" id="messagesPerSec">0</div>
+            <div class="sub" id="totalMessages">Total routed: 0</div>
+        </div>
+        <div class="card">
+            <div class="label">Transmission Rate</div>
+            <div class="value" id="bytesPerSec">0 B/s</div>
+            <div class="sub" id="totalBytes">Total payload: 0 B</div>
+        </div>
+        <div class="card">
+            <div class="label">Avg Heartbeat RTT</div>
+            <div class="value" id="avgLatencyMs">0 ms</div>
+            <div class="sub">Measured on single server clock</div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Connected Clients</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Conn ID</th>
+                    <th>Username</th>
+                    <th>Protocol</th>
+                    <th>Last RTT</th>
+                    <th>Connected For</th>
+                </tr>
+            </thead>
+            <tbody id="clientsTableBody">
+                <tr><td colspan="5" style="color:#94a3b8;">No active WebSocket clients</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <script>
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function renderSnapshot(data) {
+      document.getElementById('uptimeText').textContent = 'Uptime: ' + data.uptimeSec + 's';
+      document.getElementById('activeConnections').textContent = data.activeConnections;
+      document.getElementById('protoBreakdown').textContent =
+        'Proto A (JSON): ' + data.protocolCounts.a + ' | Proto B (Pipe): ' + data.protocolCounts.b;
+      document.getElementById('messagesPerSec').textContent = data.messagesPerSec;
+      document.getElementById('totalMessages').textContent = 'Total routed: ' + data.totalMessages;
+      document.getElementById('bytesPerSec').textContent = formatBytes(data.bytesPerSec) + '/s';
+      document.getElementById('totalBytes').textContent = 'Total payload: ' + formatBytes(data.totalBytes);
+      document.getElementById('avgLatencyMs').textContent = data.avgLatencyMs + ' ms';
+
+      const tbody = document.getElementById('clientsTableBody');
+      tbody.textContent = '';
+
+      if (!data.clients || data.clients.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 5;
+        td.style.color = '#94a3b8';
+        td.textContent = 'No active WebSocket clients';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      const now = data.timestamp || Date.now();
+      for (const client of data.clients) {
+        const tr = document.createElement('tr');
+
+        const tdId = document.createElement('td');
+        tdId.textContent = '#' + client.connId;
+
+        const tdUser = document.createElement('td');
+        tdUser.textContent = client.user || '(joining...)';
+
+        const tdProto = document.createElement('td');
+        const span = document.createElement('span');
+        span.className = 'proto-pill';
+        span.textContent = client.protocol;
+        tdProto.appendChild(span);
+
+        const tdRtt = document.createElement('td');
+        tdRtt.textContent = client.lastRttMs != null ? client.lastRttMs + ' ms' : '—';
+
+        const tdAge = document.createElement('td');
+        tdAge.textContent = Math.max(0, Math.floor((now - client.connectedAt) / 1000)) + 's';
+
+        tr.append(tdId, tdUser, tdProto, tdRtt, tdAge);
+        tbody.appendChild(tr);
+      }
+    }
+
+    const badge = document.getElementById('streamStatus');
+    const statusLabel = document.getElementById('statusLabel');
+    const source = new EventSource('/metrics/stream');
+
+    source.onmessage = (event) => {
+      badge.classList.remove('offline');
+      statusLabel.textContent = 'LIVE (1s SSE Stream)';
+      renderSnapshot(JSON.parse(event.data));
+    };
+
+    source.onerror = () => {
+      badge.classList.add('offline');
+      statusLabel.textContent = 'Reconnecting stream...';
+    };
+    </script>
+</body>
+</html>
