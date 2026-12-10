@@ -1,23 +1,14 @@
 // client/app.js
 
-/**
- * MAIN PHONE WEB CLIENT UI CONTROLLER
- * Wires DOM events, per-peer chat log switching, unread badges, auto-scrolling,
- * and XSS/encapsulation-safe `textContent` message rendering.
- */
-
 (function () {
     const { createProtocolAdapter, ChatState, ChatConnection, initQrModal } = window.ChatApp;
 
-    // Read initial protocol choice from URL (?proto=a or ?proto=b)
     const urlParams = new URLSearchParams(location.search);
-    const initialProtoKey =
-        (urlParams.get('proto') || 'a').toLowerCase() === 'b' ? 'b' : 'a';
+    const initialProtoKey = (urlParams.get('proto') || 'a').toLowerCase() === 'b' ? 'b' : 'a';
 
     const state = new ChatState();
     let adapter = createProtocolAdapter(initialProtoKey);
 
-    // DOM Elements
     const activeProtoBadge = document.getElementById('activeProtoBadge');
     const connStatusPill = document.getElementById('connStatusPill');
     const connStatusText = document.getElementById('connStatusText');
@@ -25,13 +16,18 @@
     const joinView = document.getElementById('joinView');
     const joinForm = document.getElementById('joinForm');
     const joinErrorBox = document.getElementById('joinErrorBox');
+    const authModeSelect = document.getElementById('authModeSelect');
     const usernameInput = document.getElementById('usernameInput');
+    const passwordInput = document.getElementById('passwordInput');
     const protocolSelect = document.getElementById('protocolSelect');
 
     const chatWorkspace = document.getElementById('chatWorkspace');
     const currentUserLabel = document.getElementById('currentUserLabel');
     const startChatForm = document.getElementById('startChatForm');
     const directPeerInput = document.getElementById('directPeerInput');
+    const createGroupForm = document.getElementById('createGroupForm');
+    const groupNameInput = document.getElementById('groupNameInput');
+    const groupMembersInput = document.getElementById('groupMembersInput');
     const peerListEl = document.getElementById('peerList');
 
     const mobileBackBtn = document.getElementById('mobileBackBtn');
@@ -46,13 +42,16 @@
     updateProtocolBadge();
 
     function updateProtocolBadge() {
-        activeProtoBadge.textContent =
-            adapter.protoKey === 'b' ? 'Proto B (Pipe)' : 'Proto A (JSON)';
+        activeProtoBadge.textContent = adapter.protoKey === 'b' ? 'Proto B (Pipe)' : 'Proto A (JSON)';
     }
 
     function showJoinError(message) {
         joinErrorBox.textContent = message;
         joinErrorBox.style.display = message ? 'block' : 'none';
+    }
+
+    function formatDisplayName(id) {
+        return id && id.startsWith('grp_') ? `#${id.slice(4)} (Group)` : id;
     }
 
     function formatTime(ts) {
@@ -63,9 +62,6 @@
         }
     }
 
-    /**
-     * Renders the left/mobile contact list with online indicators and unread counters.
-     */
     function renderPeerList() {
         peerListEl.textContent = '';
         const peers = state.getSortedPeers();
@@ -73,8 +69,7 @@
         if (peers.length === 0) {
             const empty = document.createElement('li');
             empty.className = 'peer-empty';
-            empty.textContent =
-                'No other users online yet. Open a second phone/tab or type a username above to queue offline messages.';
+            empty.textContent = 'No chats yet. Create a group or open a 1-to-1 chat above.';
             peerListEl.appendChild(empty);
             return;
         }
@@ -93,14 +88,19 @@
             dot.className = 'presence-dot' + (peer.online ? ' online' : '');
 
             const nameSpan = document.createElement('span');
-            nameSpan.textContent = peer.username;
+            nameSpan.textContent = formatDisplayName(peer.username);
 
             nameRow.append(dot, nameSpan);
 
             const preview = document.createElement('div');
             preview.className = 'peer-preview';
             preview.textContent =
-                peer.lastPreview || (peer.online ? 'Online — tap to chat' : 'Offline — messages will sync');
+                peer.lastPreview ||
+                (peer.isGroup
+                    ? `Members: ${(peer.members || []).join(', ')}`
+                    : peer.online
+                        ? 'Online — tap to chat'
+                        : 'Offline — messages sync on reconnect');
 
             main.append(nameRow, preview);
             li.appendChild(main);
@@ -117,16 +117,11 @@
         }
     }
 
-    /**
-     * Switches the visible chat log to `peerUsername` with zero network reload.
-     */
     function openConversation(peerUsername) {
         state.selectPeer(peerUsername);
         chatWorkspace.classList.add('chat-open');
-
         messageInput.disabled = false;
         sendMsgBtn.disabled = false;
-
         renderChatHeader();
         renderPeerList();
         renderMessages(true);
@@ -135,58 +130,59 @@
 
     function renderChatHeader() {
         if (!state.activePeer) {
-            activePeerTitle.textContent = 'Select a user to chat';
-            activePeerStatus.textContent = 'Each user has an isolated chat log';
+            activePeerTitle.textContent = 'Select a user or group';
+            activePeerStatus.textContent = 'Separate logs for every user and group';
             return;
         }
-
         const info = state.peers.get(state.activePeer);
-        activePeerTitle.textContent = state.activePeer;
-        activePeerStatus.textContent =
-            info && info.online
-                ? 'Online • real-time delivery'
-                : 'Offline • messages stored & synced automatically on reconnect';
+        activePeerTitle.textContent = formatDisplayName(state.activePeer);
+        if (info && info.isGroup) {
+            activePeerStatus.textContent = `Group members (${info.members.length}): ${info.members.join(', ')}`;
+        } else {
+            activePeerStatus.textContent =
+                info && info.online
+                    ? 'Online • real-time delivery'
+                    : 'Offline • messages stored in SQLite & synced on reconnect';
+        }
     }
 
-    /**
-     * Renders messages for ONLY the currently selected peer using strict `textContent`.
-     */
     function renderMessages(scrollToBottom = true) {
         messagesContainer.textContent = '';
-
-        if (!state.activePeer) {
-            const box = document.createElement('div');
-            box.className = 'placeholder-box';
-            box.textContent =
-                'Tap an online user (or type a username) to open your 1-to-1 chat log.';
-            messagesContainer.appendChild(box);
-            return;
-        }
+        if (!state.activePeer) return;
 
         const list = state.getMessagesForActivePeer();
         if (list.length === 0) {
             const box = document.createElement('div');
             box.className = 'placeholder-box';
-            box.textContent = `No messages with ${state.activePeer} yet. Say hello!`;
+            box.textContent = `No messages in ${formatDisplayName(state.activePeer)} yet.`;
             messagesContainer.appendChild(box);
             return;
         }
+
+        const isGroupChat = state.activePeer.startsWith('grp_');
 
         for (const msg of list) {
             const bubble = document.createElement('div');
             const isMine = msg.from === state.myUser;
             bubble.className = 'msg-bubble' + (isMine ? ' mine' : '');
 
-            // CRITICAL ENCAPSULATION RULE: Always use textContent (NEVER innerHTML)
+            if (isGroupChat && !isMine) {
+                const senderLabel = document.createElement('div');
+                senderLabel.style.fontSize = '0.75rem';
+                senderLabel.style.fontWeight = '700';
+                senderLabel.style.color = '#38bdf8';
+                senderLabel.style.marginBottom = '3px';
+                senderLabel.textContent = msg.from;
+                bubble.appendChild(senderLabel);
+            }
+
             const bodyEl = document.createElement('div');
             bodyEl.className = 'msg-text';
-            bodyEl.textContent = msg.body;
+            bodyEl.textContent = msg.body; // Strict textContent preserves quotes, pipes, braces, Arabic
 
             const metaEl = document.createElement('div');
             metaEl.className = 'msg-meta';
-            const timePart = formatTime(msg.ts);
-            const statusPart = msg.status ? ` • ${msg.status}` : '';
-            metaEl.textContent = `${timePart}${statusPart}`;
+            metaEl.textContent = `${formatTime(msg.ts)}${msg.status ? ' • ' + msg.status : ''}`;
 
             bubble.append(bodyEl, metaEl);
             messagesContainer.appendChild(bubble);
@@ -200,17 +196,15 @@
     function submitCurrentMessage() {
         if (!state.activePeer || !state.myUser) return;
         const body = messageInput.value;
-        if (!body || body.length === 0) return;
+        if (!body) return;
 
         const record = state.queueOutgoingMessage(state.activePeer, body);
         connection.sendChatMessage(record);
-
         messageInput.value = '';
         renderPeerList();
         renderMessages(true);
     }
 
-    // Initialize WebSocket Connection Manager
     const connection = new ChatConnection({
         adapter,
         state,
@@ -221,7 +215,6 @@
                 if (kind === 'connected') connStatusPill.classList.add('connected');
                 else if (kind === 'offline') connStatusPill.classList.add('offline');
             },
-
             onJoined(username) {
                 showJoinError('');
                 joinView.style.display = 'none';
@@ -230,40 +223,29 @@
                 renderPeerList();
                 renderChatHeader();
             },
-
             onPresenceUpdate() {
                 renderPeerList();
                 renderChatHeader();
             },
-
             onAck() {
                 renderMessages(false);
             },
-
             onDelivery(peer) {
                 renderPeerList();
-                if (state.activePeer === peer) {
-                    renderMessages(true);
-                }
+                if (state.activePeer === peer) renderMessages(true);
             },
-
             onServerError(code, text) {
-                if (!state.myUser) {
-                    showJoinError(`${text} (${code})`);
-                } else {
-                    alert(`${code}: ${text}`);
-                }
+                if (!state.myUser) showJoinError(`${text} (${code})`);
+                else alert(`${code}: ${text}`);
             },
         },
     });
 
-    // UI Event Listeners
     protocolSelect.addEventListener('change', () => {
         const nextKey = protocolSelect.value === 'b' ? 'b' : 'a';
         const nextUrl = new URL(location.href);
         nextUrl.searchParams.set('proto', nextKey);
         history.replaceState(null, '', nextUrl.toString());
-
         adapter = createProtocolAdapter(nextKey);
         updateProtocolBadge();
         connection.setAdapter(adapter);
@@ -271,22 +253,36 @@
 
     joinForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const cleanUser = usernameInput.value.trim();
-        if (!/^[A-Za-z0-9_]{1,24}$/.test(cleanUser)) {
-            showJoinError('Use 1–24 letters, digits, or underscores (no spaces or pipes).');
+        const user = usernameInput.value.trim();
+        const pass = passwordInput.value;
+        const mode = authModeSelect.value;
+        if (!/^[A-Za-z0-9_]{1,24}$/.test(user)) {
+            showJoinError('Username must be 1–24 letters, digits, or underscores.');
             return;
         }
         showJoinError('');
-        connection.connectAndJoin(cleanUser);
+        connection.authenticate({ user, pass, mode });
     });
 
     startChatForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const target = directPeerInput.value.trim();
-        if (!/^[A-Za-z0-9_]{1,24}$/.test(target)) return;
-        if (target === state.myUser) return;
+        if (!/^[A-Za-z0-9_]{1,24}$/.test(target) || target === state.myUser) return;
         directPeerInput.value = '';
         openConversation(target);
+    });
+
+    createGroupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const gName = groupNameInput.value.trim();
+        const members = groupMembersInput.value
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
+        if (!gName) return;
+        connection.createGroup(gName, members);
+        groupNameInput.value = '';
+        groupMembersInput.value = '';
     });
 
     mobileBackBtn.addEventListener('click', () => {
@@ -300,12 +296,9 @@
         submitCurrentMessage();
     });
 
-    // Desktop convenience: Enter sends, Shift+Enter inserts a real newline.
-    // On mobile touch keyboards, the Return key inserts a real newline and tapping Send sends.
     messageInput.addEventListener('keydown', (e) => {
-        const isDesktopPointer =
-            window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-        if (isDesktopPointer && e.key === 'Enter' && !e.shiftKey) {
+        const isDesktop = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+        if (isDesktop && e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
             submitCurrentMessage();
         }

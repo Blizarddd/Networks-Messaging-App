@@ -1,15 +1,5 @@
 // client/connection.js
 
-/**
- * CLIENT WEBSOCKET TRANSPORT, WATCHDOG & AUTO-RECONNECT ENGINE
- * Implements Phase 5 client reliability:
- *  - Dynamic `location.host` WebSocket endpoint (zero hardcoded IPs)
- *  - Application-level PING -> PONG heartbeat response
- *  - 1s watchdog timer detecting silent network drops (Airplane Mode) within 6s
- *  - Backoff reconnect (0.5s, 1s, 2s cap) + 'online' & 'visibilitychange' triggers
- *  - Automatic recovery pipeline: open -> join -> sync(cursor) -> retry outbox
- */
-
 window.ChatApp = window.ChatApp || {};
 
 (function () {
@@ -25,13 +15,11 @@ window.ChatApp = window.ChatApp || {};
             this.cb = callbacks;
 
             this.ws = null;
-            this.desiredUser = '';
+            this.credentials = null; // { user, pass, mode }
             this.isJoinedOnSocket = false;
             this.lastServerTrafficAt = Date.now();
-
             this.backoffMs = INITIAL_BACKOFF_MS;
             this.reconnectTimer = null;
-            this.watchdogTimer = null;
 
             this._bindBrowserNetworkEvents();
             this._startWatchdog();
@@ -43,20 +31,23 @@ window.ChatApp = window.ChatApp || {};
             this.forceReconnect();
         }
 
-        connectAndJoin(username) {
-            this.desiredUser = username;
+        authenticate({ user, pass, mode }) {
+            this.credentials = { user, pass, mode };
             if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-                this._sendRaw({ type: 'join', user: this.desiredUser });
+                this._sendRaw({ type: 'join', user, pass, mode });
                 return;
             }
             this.connect();
         }
 
+        createGroup(groupName, members) {
+            return this._sendRaw({ type: 'group_create', group: groupName, members });
+        }
+
         connect() {
             if (
                 this.ws &&
-                (this.ws.readyState === WebSocket.OPEN ||
-                    this.ws.readyState === WebSocket.CONNECTING)
+                (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)
             ) {
                 return;
             }
@@ -66,7 +57,6 @@ window.ChatApp = window.ChatApp || {};
 
             const wsScheme = location.protocol === 'https:' ? 'wss://' : 'ws://';
             const url = `${wsScheme}${location.host}/?proto=${this.adapter.protoKey}`;
-
             this.cb.onStatusChange('reconnecting', `Connecting (${this.adapter.subprotocol})...`);
 
             try {
@@ -81,8 +71,14 @@ window.ChatApp = window.ChatApp || {};
                 this.lastServerTrafficAt = Date.now();
                 this.cb.onStatusChange('connected', `Connected (${this.adapter.subprotocol})`);
 
-                if (this.desiredUser) {
-                    this._sendRaw({ type: 'join', user: this.desiredUser });
+                if (this.credentials) {
+                    this._sendRaw({
+                        type: 'join',
+                        user: this.credentials.user,
+                        pass: this.credentials.pass,
+                        // After initial registration succeeds, subsequent reconnects log in!
+                        mode: this.state.myUser ? 'login' : this.credentials.mode,
+                    });
                 }
             };
 
@@ -92,17 +88,14 @@ window.ChatApp = window.ChatApp || {};
                 this._handleIncoming(msg);
             };
 
-            this.ws.onerror = () => {
-                // Browser always fires onclose right after onerror
-            };
-
             this.ws.onclose = () => {
                 this.isJoinedOnSocket = false;
                 this.ws = null;
-                const statusType = navigator.onLine === false ? 'offline' : 'reconnecting';
-                const statusLabel =
-                    navigator.onLine === false ? 'Offline (waiting for Wi-Fi...)' : 'Reconnecting...';
-                this.cb.onStatusChange(statusType, statusLabel);
+                const offline = navigator.onLine === false;
+                this.cb.onStatusChange(
+                    offline ? 'offline' : 'reconnecting',
+                    offline ? 'Offline (waiting for Wi-Fi...)' : 'Reconnecting...'
+                );
                 this._scheduleReconnect();
             };
         }
@@ -129,10 +122,10 @@ window.ChatApp = window.ChatApp || {};
             });
         }
 
-        _sendRaw(internalObj) {
+        _sendRaw(obj) {
             if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return false;
             try {
-                this.ws.send(this.adapter.encode(internalObj));
+                this.ws.send(this.adapter.encode(obj));
                 return true;
             } catch (_) {
                 return false;
@@ -144,51 +137,36 @@ window.ChatApp = window.ChatApp || {};
                 case 'ping':
                     this._sendRaw({ type: 'pong', ts: msg.ts });
                     return;
-
                 case 'joined':
                     this.isJoinedOnSocket = true;
                     this.state.setMyUser(msg.user);
-                    if (Array.isArray(msg.users)) {
-                        this.state.updateOnlineUsers(msg.users);
-                    }
+                    if (this.credentials) this.credentials.mode = 'login';
+                    if (Array.isArray(msg.users)) this.state.updateOnlineUsers(msg.users);
                     this.cb.onJoined(msg.user);
-
-                    // 1. Immediately request missed offline messages above our cursor
                     this._sendRaw({ type: 'sync', last_seq: this.state.cursor });
-
-                    // 2. Retry any unacknowledged messages sitting in the outbox (same ID prevents duplicates)
                     for (const item of this.state.getPendingOutbox()) {
-                        this._sendRaw({
-                            type: 'msg',
-                            id: item.id,
-                            to: item.to,
-                            body: item.body,
-                        });
+                        this._sendRaw({ type: 'msg', id: item.id, to: item.to, body: item.body });
                     }
                     return;
-
                 case 'users':
                     this.state.updateOnlineUsers(msg.users || []);
                     this.cb.onPresenceUpdate();
                     return;
-
-                case 'ack':
-                    if (this.state.acknowledgeMessage(msg.id)) {
-                        this.cb.onAck(msg.id);
-                    }
+                case 'groups':
+                    this.state.updateGroups(msg.groups || []);
+                    this.cb.onPresenceUpdate();
                     return;
-
+                case 'ack':
+                    if (this.state.acknowledgeMessage(msg.id)) this.cb.onAck(msg.id);
+                    return;
                 case 'dlv': {
-                    const result = this.state.receiveDelivery(msg);
-                    if (result.accepted) {
-                        this.cb.onDelivery(result.peer, result.record);
-                    }
+                    const res = this.state.receiveDelivery(msg);
+                    if (res.accepted) this.cb.onDelivery(res.peer, res.record);
                     return;
                 }
-
                 case 'err':
-                    if (msg.code === 'USERNAME_TAKEN' || msg.code === 'INVALID_USER') {
-                        this.desiredUser = '';
+                    if (!this.state.myUser) {
+                        this.credentials = null;
                         this.isJoinedOnSocket = false;
                     }
                     this.cb.onServerError(msg.code, msg.text);
@@ -204,7 +182,7 @@ window.ChatApp = window.ChatApp || {};
         }
 
         _startWatchdog() {
-            this.watchdogTimer = setInterval(() => {
+            setInterval(() => {
                 if (
                     this.ws &&
                     this.ws.readyState === WebSocket.OPEN &&
@@ -220,7 +198,6 @@ window.ChatApp = window.ChatApp || {};
                 this.backoffMs = INITIAL_BACKOFF_MS;
                 this.connect();
             });
-
             document.addEventListener('visibilitychange', () => {
                 if (!document.hidden) {
                     this.backoffMs = INITIAL_BACKOFF_MS;
