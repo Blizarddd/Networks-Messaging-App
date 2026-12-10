@@ -43,7 +43,7 @@ const wss = new WebSocketServer({
 
 wss.on('connection', (ws, req) => {
     const protoKey = selectProtocol(req, ws.protocol);
-    const conn = connManager.addConnection(ws, protoKey);
+    const conn = connManager.addConnection(ws, protoKey, req.socket.remoteAddress);
 
     ws.on('message', (data, isBinary) => {
         router.handleRawFrame(conn, data, isBinary);
