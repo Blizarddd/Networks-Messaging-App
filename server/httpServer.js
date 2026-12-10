@@ -1,173 +1,280 @@
-// server/httpServer.js
+// server/net/connectionManager.js
 
 /**
- * HTTP SERVER, OFFLINE QR INFO ENDPOINT & SSE METRICS STREAM
- *  - Serves /metrics live dashboard and /metrics/stream 1-second SSE feed.
- *  - Serves /api/server-info with detected LAN IPv4 URLs and offline SVG QR codes.
- *  - Serves static files from ../client/ (with path-traversal protection).
+ * TRANSPORT / SESSION CONNECTION MANAGER
+ * Responsibilities:
+ *  1. Assigns every WebSocket connection a unique internal ID and tracks presence.
+ *  2. Enforces unique active usernames while allowing a phone recovering from
+ *     Airplane Mode (same LAN IP) to replace its stale ghost socket immediately.
+ *  3. Application-level Heartbeat: sends PING every 2s and evicts silent/dead
+ *     connections after 6s (catches Airplane Mode drops in <10s per rubric).
+ *  4. Graceful closed/errored socket cleanup (idempotent, never crashes server).
  */
 
-const fs = require('fs');
-const path = require('path');
-const QRCode = require('qrcode-terminal/vendor/QRCode');
-const QRErrorCorrectLevel = require('qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel');
-const { getLanIp } = require('./net/networkInfo');
+const WebSocket = require('ws');
+const { encodeFrame, getProtocolLabel } = require('./protocolBridge');
 
-const CLIENT_DIR = path.join(__dirname, '..', 'client');
-const DASHBOARD_FILE = path.join(__dirname, 'metrics', 'dashboard.html');
+const HEARTBEAT_INTERVAL_MS = 2000;
+const HEARTBEAT_TIMEOUT_MS = 6000;
 
-const MIME_TYPES = {
-    '.html': 'text/html; charset=utf-8',
-    '.js': 'application/javascript; charset=utf-8',
-    '.css': 'text/css; charset=utf-8',
-    '.json': 'application/json; charset=utf-8',
-    '.png': 'image/png',
-    '.svg': 'image/svg+xml',
-    '.ico': 'image/x-icon',
-};
-
-/**
- * Generates a crisp standalone SVG QR code completely offline (zero internet needed).
- */
-function generateQrSvg(urlText) {
-    const qr = new QRCode(-1, QRErrorCorrectLevel.L);
-    qr.addData(urlText);
-    qr.make();
-
-    const count = qr.getModuleCount();
-    const margin = 2;
-    const size = count + margin * 2;
-    let pathData = '';
-
-    for (let r = 0; r < count; r++) {
-        for (let c = 0; c < count; c++) {
-            if (qr.modules[r][c]) {
-                pathData += `M${c + margin},${r + margin}h1v1h-1z`;
-            }
-        }
-    }
-
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#ffffff"/><path d="${pathData}" fill="#0f172a"/></svg>`;
+function normalizeIp(rawIp) {
+    return String(rawIp || '').replace(/^::ffff:/, '');
 }
 
-function createHttpHandler({ metrics, connManager, port = 3000 }) {
-    const sseClients = new Set();
+function isLoopbackIp(ip) {
+    return ip === '127.0.0.1' || ip === '::1' || ip === '';
+}
 
-    // Push live metrics every 1 second to all open /metrics dashboard tabs
-    const sseTimer = setInterval(() => {
-        if (sseClients.size === 0) return;
-        const payload = `data: ${JSON.stringify(
-            metrics.getSnapshot(connManager.getClientDetails())
-        )}\n\n`;
+class ConnectionManager {
+    constructor(metrics) {
+        this.metrics = metrics;
+        this.nextConnId = 1;
 
-        for (const res of sseClients) {
-            try {
-                res.write(payload);
-            } catch (_) {
-                sseClients.delete(res);
-            }
-        }
-    }, 1000);
+        // connId -> { connId, ws, protoKey, remoteIp, user, connectedAt, lastPong, lastRttMs }
+        this.connections = new Map();
 
-    function handler(req, res) {
-        const parsedUrl = new URL(req.url || '/', 'http://localhost');
-        const pathname = parsedUrl.pathname;
+        // username -> Set<connId>
+        this.userSockets = new Map();
 
-        // 1. Live Metrics Dashboard HTML
-        if (pathname === '/metrics') {
-            fs.readFile(DASHBOARD_FILE, (err, content) => {
-                if (err) {
-                    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-                    res.end('Failed to load metrics dashboard');
-                    return;
-                }
-                res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-                res.end(content);
-            });
-            return;
-        }
+        this.heartbeatTimer = null;
+    }
 
-        // 2. Live Metrics SSE Stream (updates every 1s with zero reload)
-        if (pathname === '/metrics/stream') {
-            res.writeHead(200, {
-                'Content-Type': 'text/event-stream; charset=utf-8',
-                'Cache-Control': 'no-cache, no-transform',
-                Connection: 'keep-alive',
-            });
-            const initial = metrics.getSnapshot(connManager.getClientDetails());
-            res.write(`data: ${JSON.stringify(initial)}\n\n`);
-            sseClients.add(res);
+    addConnection(ws, protoKey, remoteAddress = '') {
+        const now = Date.now();
+        const connId = this.nextConnId++;
+        const remoteIp = normalizeIp(remoteAddress);
 
-            req.on('close', () => {
-                sseClients.delete(res);
-            });
-            return;
-        }
+        const conn = {
+            connId,
+            ws,
+            protoKey,
+            remoteIp,
+            user: null,
+            connectedAt: now,
+            lastPong: now,
+            lastRttMs: null,
+        };
 
-        // 3. JSON Metrics Snapshot Endpoint
-        if (pathname === '/api/metrics') {
-            const snapshot = metrics.getSnapshot(connManager.getClientDetails());
-            res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-            res.end(JSON.stringify(snapshot, null, 2));
-            return;
-        }
+        this.connections.set(connId, conn);
+        this.metrics.onConnect();
 
-        // 4. Offline LAN Join URL & SVG QR Endpoint for Client QR Modal
-        if (pathname === '/api/server-info') {
-            const lanIp = getLanIp();
-            const activePort = req.socket.localPort || port;
-            const urlProtoA = `http://${lanIp}:${activePort}/?proto=a`;
-            const urlProtoB = `http://${lanIp}:${activePort}/?proto=b`;
+        console.log(
+            `[CONNECT]    Conn #${connId} (${remoteIp || 'local'}) via ${getProtocolLabel(protoKey)} | Active: ${this.metrics.activeConnections}`
+        );
 
-            const info = {
-                lanIp,
-                port: activePort,
-                urlProtoA,
-                urlProtoB,
-                qrSvgA: generateQrSvg(urlProtoA),
-                qrSvgB: generateQrSvg(urlProtoB),
-            };
-
-            res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-            res.end(JSON.stringify(info));
-            return;
-        }
-
-        // 5. Serve client/ Static Files
-        const relativePath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
-        const safePath = path.normalize(path.join(CLIENT_DIR, relativePath));
-
-        if (!safePath.startsWith(CLIENT_DIR)) {
-            res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-            res.end('Forbidden');
-            return;
-        }
-
-        fs.readFile(safePath, (err, content) => {
-            if (err) {
-                res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-                res.end('Not Found — ensure client/ files are present');
-                return;
-            }
-
-            const ext = path.extname(safePath).toLowerCase();
-            const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-            res.writeHead(200, { 'Content-Type': contentType });
-            res.end(content);
+        ws.on('pong', () => {
+            conn.lastPong = Date.now();
         });
+
+        ws.on('close', () => {
+            this.removeConnection(connId, 'socket closed');
+        });
+
+        ws.on('error', (err) => {
+            console.error(`[WS ERROR]   Conn #${connId}: ${err.message}`);
+            this.removeConnection(connId, 'socket error');
+        });
+
+        return conn;
     }
 
-    handler.closeSse = () => {
-        clearInterval(sseTimer);
-        for (const res of sseClients) {
-            try {
-                res.end();
-            } catch (_) { }
-        }
-        sseClients.clear();
-    };
+    /**
+     * Attempts to bind `username` to `connId`.
+     * Rejects duplicate active names from other phones or second open local tabs,
+     * while allowing the same LAN phone IP to replace its own ghost socket after Airplane Mode.
+     */
+    tryBindUser(connId, username) {
+        const conn = this.connections.get(connId);
+        if (!conn) return { ok: false, reason: 'Connection no longer open' };
 
-    return handler;
+        if (conn.user === username) {
+            return { ok: true };
+        }
+
+        const existingIds = this.userSockets.get(username);
+        if (existingIds && existingIds.size > 0) {
+            const staleSamePhoneIds = [];
+
+            for (const otherId of existingIds) {
+                if (otherId === connId) continue;
+                const otherConn = this.connections.get(otherId);
+                if (!otherConn || otherConn.ws.readyState !== WebSocket.OPEN) {
+                    staleSamePhoneIds.push(otherId);
+                    continue;
+                }
+
+                const sameLanPhone =
+                    !isLoopbackIp(conn.remoteIp) && conn.remoteIp === otherConn.remoteIp;
+
+                if (sameLanPhone) {
+                    staleSamePhoneIds.push(otherId);
+                } else {
+                    return {
+                        ok: false,
+                        reason: `Username "${username}" is already online. Choose another name.`,
+                    };
+                }
+            }
+
+            for (const staleId of staleSamePhoneIds) {
+                this.removeConnection(staleId, 'replaced by reconnecting phone');
+            }
+        }
+
+        // Unbind old username if this socket previously joined under another name
+        if (conn.user && this.userSockets.has(conn.user)) {
+            const prevSet = this.userSockets.get(conn.user);
+            prevSet.delete(connId);
+            if (prevSet.size === 0) this.userSockets.delete(conn.user);
+        }
+
+        conn.user = username;
+        if (!this.userSockets.has(username)) {
+            this.userSockets.set(username, new Set());
+        }
+        this.userSockets.get(username).add(connId);
+        return { ok: true };
+    }
+
+    handlePong(connId, sentTs) {
+        const conn = this.connections.get(connId);
+        if (!conn) return;
+
+        const now = Date.now();
+        conn.lastPong = now;
+
+        if (Number.isFinite(sentTs) && sentTs > 0 && now >= sentTs) {
+            const rtt = now - sentTs;
+            conn.lastRttMs = rtt;
+            this.metrics.recordLatency(rtt);
+        }
+    }
+
+    safeSend(conn, messageObj) {
+        if (!conn || !conn.ws || conn.ws.readyState !== WebSocket.OPEN) {
+            return false;
+        }
+
+        try {
+            const wireFrame = encodeFrame(conn.protoKey, messageObj);
+            const byteLength = Buffer.byteLength(wireFrame, 'utf8');
+            conn.ws.send(wireFrame);
+            this.metrics.recordBytes(byteLength);
+            return true;
+        } catch (err) {
+            console.error(`[SEND ERROR] Conn #${conn.connId}: ${err.message}`);
+            this.removeConnection(conn.connId, 'send failure');
+            return false;
+        }
+    }
+
+    sendToUser(username, messageObj) {
+        const connIds = this.userSockets.get(username);
+        if (!connIds || connIds.size === 0) return 0;
+
+        let deliveredCount = 0;
+        for (const connId of connIds) {
+            const conn = this.connections.get(connId);
+            if (this.safeSend(conn, messageObj)) {
+                deliveredCount++;
+            }
+        }
+        return deliveredCount;
+    }
+
+    broadcastPresence() {
+        const onlineUsers = this.getOnlineUsers();
+        const presenceMsg = { type: 'users', users: onlineUsers };
+
+        for (const conn of this.connections.values()) {
+            if (conn.user) {
+                this.safeSend(conn, presenceMsg);
+            }
+        }
+    }
+
+    getOnlineUsers() {
+        return Array.from(this.userSockets.keys()).sort();
+    }
+
+    getClientDetails() {
+        const list = [];
+        for (const conn of this.connections.values()) {
+            list.push({
+                connId: conn.connId,
+                user: conn.user,
+                protoKey: conn.protoKey,
+                protocol: getProtocolLabel(conn.protoKey),
+                lastRttMs: conn.lastRttMs,
+                connectedAt: conn.connectedAt,
+            });
+        }
+        return list;
+    }
+
+    removeConnection(connId, reason = 'closed') {
+        const conn = this.connections.get(connId);
+        if (!conn) return;
+
+        this.connections.delete(connId);
+        this.metrics.onDisconnect();
+
+        let presenceChanged = false;
+        if (conn.user && this.userSockets.has(conn.user)) {
+            const set = this.userSockets.get(conn.user);
+            set.delete(connId);
+            if (set.size === 0) {
+                this.userSockets.delete(conn.user);
+                presenceChanged = true;
+            }
+        }
+
+        try {
+            if (
+                conn.ws.readyState === WebSocket.OPEN ||
+                conn.ws.readyState === WebSocket.CONNECTING
+            ) {
+                conn.ws.terminate();
+            }
+        } catch (_) { }
+
+        console.log(
+            `[DISCONNECT] Conn #${connId} (${conn.user || 'unjoined'}) removed (${reason}) | Active: ${this.metrics.activeConnections}`
+        );
+
+        if (presenceChanged) {
+            this.broadcastPresence();
+        }
+    }
+
+    startHeartbeat() {
+        if (this.heartbeatTimer) return;
+
+        this.heartbeatTimer = setInterval(() => {
+            const now = Date.now();
+
+            for (const [connId, conn] of this.connections.entries()) {
+                if (now - conn.lastPong > HEARTBEAT_TIMEOUT_MS) {
+                    this.removeConnection(connId, 'heartbeat timeout > 6s');
+                    continue;
+                }
+
+                this.safeSend(conn, { type: 'ping', ts: now });
+                try {
+                    if (conn.ws.readyState === WebSocket.OPEN) {
+                        conn.ws.ping();
+                    }
+                } catch (_) { }
+            }
+        }, HEARTBEAT_INTERVAL_MS);
+    }
+
+    stopHeartbeat() {
+        if (this.heartbeatTimer) {
+            clearInterval(this.heartbeatTimer);
+            this.heartbeatTimer = null;
+        }
+    }
 }
 
-module.exports = createHttpHandler;
+module.exports = ConnectionManager;

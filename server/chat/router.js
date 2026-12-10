@@ -78,9 +78,17 @@ function createRouter({ connManager, store, metrics }) {
             return;
         }
 
-        connManager.bindUser(conn.connId, user);
-        const latestSeq = store.getLatestSeq(user);
+        const bindResult = connManager.tryBindUser(conn.connId, user);
+        if (!bindResult.ok) {
+            connManager.safeSend(conn, {
+                type: 'err',
+                code: 'USERNAME_TAKEN',
+                text: bindResult.reason,
+            });
+            return;
+        }
 
+        const latestSeq = store.getLatestSeq(user);
         connManager.safeSend(conn, {
             type: 'joined',
             user,
