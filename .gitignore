@@ -1,19 +1,9 @@
-# Node.js dependencies (never commit node_modules)
 node_modules/
 npm-debug.log*
-
-# Visual Studio & editor temporary files
 .vs/
 .vscode/
 .idea/
-
-# SQLite database files (runtime data)
-*.db
-*.sqlite
-*.sqlite3
-*.db-journal
-*.db-wal
-
-# OS files
+*.db*
+*.sqlite*
 .DS_Store
 Thumbs.db
