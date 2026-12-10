@@ -2,24 +2,18 @@
 
 /**
  * APPLICATION LAYER PROTOCOL SELECTOR & BRIDGE
- * Connects the WebSocket server to Member 2's Protocol A (JSON) and
- * Protocol B (Pipe-delimited text) codecs behind a unified encode/decode API.
- *
- * Supported protocol selection per connection:
- *  1. WebSocket Subprotocol header: 'chat.json' (Proto A) or 'chat.text' (Proto B)
- *  2. URL Query Parameter: ?proto=a or ?proto=b
+ * Supports all 1-to-1 chat, Auth (Register/Login), and Group Chat frames across BOTH:
+ *  - Protocol A: JSON ('chat.json' / ?proto=a)
+ *  - Protocol B: Pipe-delimited text ('chat.text' / ?proto=b)
  */
 
 const protocolA = require('../../protocols/protocol_a_json');
 const protocolB = require('../../protocols/protocol_b_text');
 
-const MAX_FRAME_BYTES = 16384; // 16 KB max frame safeguard
-const MAX_BODY_CHARS = 4000;   // Max chat text characters per message
+const MAX_FRAME_BYTES = 16384;
+const MAX_BODY_CHARS = 4000;
 const SUPPORTED_SUBPROTOCOLS = ['chat.json', 'chat.text'];
 
-/**
- * Determines whether a client connection uses Protocol A ('a') or Protocol B ('b').
- */
 function selectProtocol(req, negotiatedSubprotocol) {
     if (negotiatedSubprotocol === 'chat.text') return 'b';
     if (negotiatedSubprotocol === 'chat.json') return 'a';
@@ -27,15 +21,9 @@ function selectProtocol(req, negotiatedSubprotocol) {
     try {
         const url = new URL(req.url || '/', 'http://localhost');
         const protoParam = (url.searchParams.get('proto') || '').toLowerCase();
-        if (protoParam === 'b' || protoParam === 'text' || protoParam === 'pipe') {
-            return 'b';
-        }
-        if (protoParam === 'a' || protoParam === 'json') {
-            return 'a';
-        }
-    } catch (_) {
-        // Fall back to default protocol if URL parsing fails
-    }
+        if (protoParam === 'b' || protoParam === 'text' || protoParam === 'pipe') return 'b';
+        if (protoParam === 'a' || protoParam === 'json') return 'a';
+    } catch (_) { }
 
     return (process.env.DEFAULT_PROTOCOL || 'a').toLowerCase() === 'b' ? 'b' : 'a';
 }
@@ -44,15 +32,10 @@ function getProtocolLabel(protoKey) {
     return protoKey === 'b' ? protocolB.name : protocolA.name;
 }
 
-/**
- * Splits a string on AT MOST the first `maxPipes` pipe ('|') characters.
- * Everything after the Nth pipe is kept intact as the last element (Body-Last Rule).
- */
 function splitFirstNPipes(str, maxPipes) {
     const result = [];
     let start = 0;
     let pipesFound = 0;
-
     for (let i = 0; i < str.length; i++) {
         if (str[i] === '|') {
             result.push(str.slice(start, i));
@@ -68,16 +51,10 @@ function splitFirstNPipes(str, maxPipes) {
     return result;
 }
 
-/**
- * Decodes an incoming UTF-8 WebSocket text frame into a normalized internal object.
- * Normalized objects always have a lowercase `type` field:
- *   'join' | 'msg' | 'sync' | 'ping' | 'pong' | 'err'
- */
 function decodeFrame(protoKey, rawFrame) {
     if (typeof rawFrame !== 'string') {
         return { type: 'err', code: 'INVALID_FRAME', text: 'Frame must be UTF-8 text' };
     }
-
     if (Buffer.byteLength(rawFrame, 'utf8') > MAX_FRAME_BYTES) {
         return { type: 'err', code: 'FRAME_TOO_LARGE', text: `Max frame size is ${MAX_FRAME_BYTES} bytes` };
     }
@@ -85,8 +62,6 @@ function decodeFrame(protoKey, rawFrame) {
     // --- PROTOCOL A: JSON ---
     if (protoKey !== 'b') {
         let decoded = protocolA.decode(rawFrame);
-
-        // Compatibility check: also accept 't' if a client sends {"t":"join",...} per the PDF guide
         if (decoded && decoded.type === 'err' && decoded.code === 'MALFORMED_JSON') {
             try {
                 const parsed = JSON.parse(rawFrame);
@@ -98,103 +73,72 @@ function decodeFrame(protoKey, rawFrame) {
                 return decoded;
             }
         }
-
         if (!decoded || typeof decoded !== 'object' || !decoded.type) {
             return { type: 'err', code: 'MALFORMED_JSON', text: 'Invalid JSON frame' };
         }
-
-        return {
-            ...decoded,
-            type: String(decoded.type).toLowerCase(),
-        };
+        return { ...decoded, type: String(decoded.type).toLowerCase() };
     }
 
     // --- PROTOCOL B: PIPE-DELIMITED TEXT ---
     const firstPipe = rawFrame.indexOf('|');
     const head = (firstPipe === -1 ? rawFrame : rawFrame.slice(0, firstPipe)).trim().toUpperCase();
 
-    switch (head) {
-        case 'MSG': {
-            // Delegate directly to Member 2's Protocol B codec (3-pipe body-last rule)
-            const msgObj = protocolB.decode(rawFrame);
-            if (msgObj.type === 'err') return msgObj;
-            return {
-                type: 'msg',
-                id: msgObj.id,
-                to: msgObj.to,
-                body: msgObj.body,
-            };
+    // AUTH|mode|user|password (password is last field so special characters in passwords are safe)
+    if (head === 'AUTH') {
+        const parts = splitFirstNPipes(rawFrame, 3);
+        if (parts.length < 4 || !parts[2]) {
+            return { type: 'err', code: 'MALFORMED_AUTH', text: 'Expected AUTH|mode|user|password' };
         }
-        case 'JOIN': {
-            const parts = splitFirstNPipes(rawFrame, 1);
-            if (parts.length < 2 || !parts[1]) {
-                return { type: 'err', code: 'MALFORMED_JOIN', text: 'Expected JOIN|user' };
-            }
-            return { type: 'join', user: parts[1].trim() };
-        }
-        case 'SYNC': {
-            const parts = splitFirstNPipes(rawFrame, 1);
-            const lastSeq = Number(parts[1]);
-            if (parts.length < 2 || !Number.isFinite(lastSeq) || lastSeq < 0) {
-                return { type: 'err', code: 'MALFORMED_SYNC', text: 'Expected SYNC|last_seq' };
-            }
-            return { type: 'sync', last_seq: Math.floor(lastSeq) };
-        }
-        case 'PING': {
-            const parts = splitFirstNPipes(rawFrame, 1);
-            return { type: 'ping', ts: Number(parts[1]) || Date.now() };
-        }
-        case 'PONG': {
-            const parts = splitFirstNPipes(rawFrame, 1);
-            return { type: 'pong', ts: Number(parts[1]) || 0 };
-        }
-        default:
-            return { type: 'err', code: 'UNKNOWN_TYPE', text: `Unknown Protocol B frame: ${head}` };
+        return { type: 'join', mode: parts[1].trim(), user: parts[2].trim(), pass: parts[3] };
     }
+
+    // GRP_CREATE|groupName|u1,u2,u3
+    if (head === 'GRP_CREATE') {
+        const parts = splitFirstNPipes(rawFrame, 2);
+        if (parts.length < 3 || !parts[1]) {
+            return { type: 'err', code: 'MALFORMED_GROUP', text: 'Expected GRP_CREATE|name|u1,u2,u3' };
+        }
+        const members = parts[2].split(',').map((s) => s.trim()).filter(Boolean);
+        return { type: 'group_create', group: parts[1].trim(), members };
+    }
+
+    return protocolB.decode(rawFrame);
 }
 
-/**
- * Encodes an internal message object into a wire frame string for the client's protocol.
- */
 function encodeFrame(protoKey, internalMessage) {
     const type = String(internalMessage.type || internalMessage.t || '').toLowerCase();
 
-    // --- PROTOCOL A: JSON ---
     if (protoKey !== 'b') {
-        return protocolA.encode({
+        return protocolA.encode({ ...internalMessage, type, t: type });
+    }
+
+    // Protocol B extensions for Groups & Self-History routing
+    if (type === 'groups') {
+        const serialized = (internalMessage.groups || [])
+            .map((g) => `${g.id}:${(g.members || []).join(',')}`)
+            .join(';');
+        return `GROUPS|${serialized}`;
+    }
+
+    if (type === 'dlv') {
+        // Encode `from>to` in sender slot when needed for group chat or 2nd-device sent-history
+        // while keeping the exact 5-pipe DLV|seq|id|fromField|ts|body format!
+        const needsTargetTag =
+            internalMessage.isGroup ||
+            (internalMessage.to && internalMessage.to.startsWith('grp_')) ||
+            (internalMessage.to && internalMessage.recipient === internalMessage.from);
+        const fromField = needsTargetTag
+            ? `${internalMessage.from}>${internalMessage.to}`
+            : internalMessage.from;
+
+        return protocolB.encode({
             ...internalMessage,
-            type,
-            t: type, // Include 't' alias so any client following the PDF table also works seamlessly
+            type: 'dlv',
+            from: fromField,
         });
     }
 
-    // --- PROTOCOL B: PIPE-DELIMITED TEXT ---
-    switch (type) {
-        case 'joined':
-            return `WELCOME|${internalMessage.user}|${internalMessage.last_seq ?? 0}`;
-        case 'msg':
-            return protocolB.encode({
-                type: 'MSG',
-                id: internalMessage.id,
-                to: internalMessage.to,
-                body: internalMessage.body ?? '',
-            });
-        case 'ack':
-            return `ACK|${internalMessage.id}`;
-        case 'dlv':
-            // Body is strictly the last field (after the 5th pipe) so pipes/newlines survive intact
-            return `DLV|${internalMessage.seq}|${internalMessage.id}|${internalMessage.from}|${internalMessage.ts}|${internalMessage.body ?? ''}`;
-        case 'users':
-            return `USERS|${Array.isArray(internalMessage.users) ? internalMessage.users.join(',') : ''}`;
-        case 'ping':
-            return `PING|${internalMessage.ts}`;
-        case 'pong':
-            return `PONG|${internalMessage.ts}`;
-        case 'err':
-            return `ERR|${internalMessage.code || 'ERROR'}|${internalMessage.text || 'Request error'}`;
-        default:
-            return `ERR|UNSUPPORTED_ENCODE|Cannot encode frame type ${type}`;
-    }
+    return protocolB.encode({ ...internalMessage, type });
 }
 
 module.exports = {

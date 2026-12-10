@@ -1,46 +1,38 @@
 // server/net/connectionManager.js
 
-/**
- * TRANSPORT / SESSION CONNECTION MANAGER
- * Responsibilities:
- *  1. Assigns every WebSocket connection a unique internal ID and tracks presence.
- *  2. Application-level Heartbeat: sends PING every 2s and evicts silent/dead
- *     connections after 6s (catches Airplane Mode drops in <10s per rubric).
- *  3. Graceful closed/errored socket cleanup (idempotent, never crashes server,
- *     never writes to a closed socket).
- */
-
 const WebSocket = require('ws');
 const { encodeFrame, getProtocolLabel } = require('./protocolBridge');
 
-const HEARTBEAT_INTERVAL_MS = 2000; // Send ping every 2 seconds
-const HEARTBEAT_TIMEOUT_MS = 6000;  // Declare socket dead if no pong for 6 seconds
+const HEARTBEAT_INTERVAL_MS = 2000;
+const HEARTBEAT_TIMEOUT_MS = 6000;
+
+function normalizeIp(rawIp) {
+    return String(rawIp || '').replace(/^::ffff:/, '');
+}
+
+function isLoopbackIp(ip) {
+    return ip === '127.0.0.1' || ip === '::1' || ip === '';
+}
 
 class ConnectionManager {
     constructor(metrics) {
         this.metrics = metrics;
         this.nextConnId = 1;
-
-        // connId -> { connId, ws, protoKey, user, connectedAt, lastPong, lastRttMs }
         this.connections = new Map();
-
-        // username -> Set<connId> (supports multi-tab / seamless reconnect before old socket times out)
         this.userSockets = new Map();
-
         this.heartbeatTimer = null;
     }
 
-    /**
-     * Registers a new WebSocket connection and attaches close/error listeners.
-     */
-    addConnection(ws, protoKey) {
+    addConnection(ws, protoKey, remoteAddress = '') {
         const now = Date.now();
         const connId = this.nextConnId++;
+        const remoteIp = normalizeIp(remoteAddress);
 
         const conn = {
             connId,
             ws,
             protoKey,
+            remoteIp,
             user: null,
             connectedAt: now,
             lastPong: now,
@@ -51,18 +43,13 @@ class ConnectionManager {
         this.metrics.onConnect();
 
         console.log(
-            `[CONNECT]    Conn #${connId} joined via ${getProtocolLabel(protoKey)} | Active: ${this.metrics.activeConnections}`
+            `[CONNECT]    Conn #${connId} (${remoteIp || 'local'}) via ${getProtocolLabel(protoKey)} | Active: ${this.metrics.activeConnections}`
         );
 
-        // Also update liveness if a browser sends a low-level RFC 6455 WebSocket pong frame
         ws.on('pong', () => {
             conn.lastPong = Date.now();
         });
-
-        ws.on('close', () => {
-            this.removeConnection(connId, 'socket closed');
-        });
-
+        ws.on('close', () => this.removeConnection(connId, 'socket closed'));
         ws.on('error', (err) => {
             console.error(`[WS ERROR]   Conn #${connId}: ${err.message}`);
             this.removeConnection(connId, 'socket error');
@@ -72,17 +59,42 @@ class ConnectionManager {
     }
 
     /**
-     * Associates a connected socket with an authenticated/joined username.
+     * Binds `username` to `connId`.
+     * - Password-authenticated users (`isAuthenticated === true`) can log in across
+     *   multiple devices simultaneously so a 2nd device syncs full history (Feature 1).
+     * - Unauthenticated guest sessions reject duplicate active usernames while still
+     *   allowing same-IP Airplane Mode recovery.
      */
-    bindUser(connId, username) {
+    tryBindUser(connId, username, isAuthenticated = false) {
         const conn = this.connections.get(connId);
-        if (!conn) return;
+        if (!conn) return { ok: false, reason: 'Connection closed' };
+        if (conn.user === username) return { ok: true };
 
-        // Remove previous username binding if socket re-joined
+        const existingIds = this.userSockets.get(username);
+        if (!isAuthenticated && existingIds && existingIds.size > 0) {
+            const staleIds = [];
+            for (const otherId of existingIds) {
+                if (otherId === connId) continue;
+                const otherConn = this.connections.get(otherId);
+                if (!otherConn || otherConn.ws.readyState !== WebSocket.OPEN) {
+                    staleIds.push(otherId);
+                    continue;
+                }
+                const samePhone = !isLoopbackIp(conn.remoteIp) && conn.remoteIp === otherConn.remoteIp;
+                if (samePhone) staleIds.push(otherId);
+                else {
+                    return { ok: false, reason: `Username "${username}" is already online.` };
+                }
+            }
+            for (const staleId of staleIds) {
+                this.removeConnection(staleId, 'replaced by reconnecting device');
+            }
+        }
+
         if (conn.user && this.userSockets.has(conn.user)) {
-            const prevSet = this.userSockets.get(conn.user);
-            prevSet.delete(connId);
-            if (prevSet.size === 0) this.userSockets.delete(conn.user);
+            const prev = this.userSockets.get(conn.user);
+            prev.delete(connId);
+            if (prev.size === 0) this.userSockets.delete(conn.user);
         }
 
         conn.user = username;
@@ -90,18 +102,14 @@ class ConnectionManager {
             this.userSockets.set(username, new Set());
         }
         this.userSockets.get(username).add(connId);
+        return { ok: true };
     }
 
-    /**
-     * Handles an application-level PONG(ts) frame from a client.
-     */
     handlePong(connId, sentTs) {
         const conn = this.connections.get(connId);
         if (!conn) return;
-
         const now = Date.now();
         conn.lastPong = now;
-
         if (Number.isFinite(sentTs) && sentTs > 0 && now >= sentTs) {
             const rtt = now - sentTs;
             conn.lastRttMs = rtt;
@@ -109,57 +117,34 @@ class ConnectionManager {
         }
     }
 
-    /**
-     * Safely encodes and sends an internal message object to one socket.
-     * Never writes to a closing/closed socket and catches any send exceptions.
-     */
     safeSend(conn, messageObj) {
-        if (!conn || !conn.ws || conn.ws.readyState !== WebSocket.OPEN) {
-            return false;
-        }
-
+        if (!conn || !conn.ws || conn.ws.readyState !== WebSocket.OPEN) return false;
         try {
             const wireFrame = encodeFrame(conn.protoKey, messageObj);
-            const byteLength = Buffer.byteLength(wireFrame, 'utf8');
             conn.ws.send(wireFrame);
-            this.metrics.recordBytes(byteLength);
+            this.metrics.recordBytes(Buffer.byteLength(wireFrame, 'utf8'));
             return true;
         } catch (err) {
-            console.error(`[SEND ERROR] Conn #${conn.connId}: ${err.message}`);
             this.removeConnection(conn.connId, 'send failure');
             return false;
         }
     }
 
-    /**
-     * Sends an internal message object to all active sockets of a specific target user.
-     * NEVER broadcasts 1-to-1 messages to third-party users.
-     */
     sendToUser(username, messageObj) {
         const connIds = this.userSockets.get(username);
         if (!connIds || connIds.size === 0) return 0;
-
-        let deliveredCount = 0;
+        let count = 0;
         for (const connId of connIds) {
             const conn = this.connections.get(connId);
-            if (this.safeSend(conn, messageObj)) {
-                deliveredCount++;
-            }
+            if (this.safeSend(conn, messageObj)) count++;
         }
-        return deliveredCount;
+        return count;
     }
 
-    /**
-     * Broadcasts presence list updates ('users' frame) to all joined clients.
-     */
     broadcastPresence() {
-        const onlineUsers = this.getOnlineUsers();
-        const presenceMsg = { type: 'users', users: onlineUsers };
-
+        const presenceMsg = { type: 'users', users: this.getOnlineUsers() };
         for (const conn of this.connections.values()) {
-            if (conn.user) {
-                this.safeSend(conn, presenceMsg);
-            }
+            if (conn.user) this.safeSend(conn, presenceMsg);
         }
     }
 
@@ -182,15 +167,9 @@ class ConnectionManager {
         return list;
     }
 
-    /**
-     * Idempotent cleanup when a socket closes, errors, or fails heartbeat.
-     * Checking `this.connections.has(connId)` first guarantees we NEVER
-     * double-decrement activeConnections if both 'error' and 'close' fire.
-     */
     removeConnection(connId, reason = 'closed') {
         const conn = this.connections.get(connId);
         if (!conn) return;
-
         this.connections.delete(connId);
         this.metrics.onDisconnect();
 
@@ -208,43 +187,27 @@ class ConnectionManager {
             if (conn.ws.readyState === WebSocket.OPEN || conn.ws.readyState === WebSocket.CONNECTING) {
                 conn.ws.terminate();
             }
-        } catch (_) {
-            // Socket already destroyed
-        }
+        } catch (_) { }
 
         console.log(
             `[DISCONNECT] Conn #${connId} (${conn.user || 'unjoined'}) removed (${reason}) | Active: ${this.metrics.activeConnections}`
         );
-
-        if (presenceChanged) {
-            this.broadcastPresence();
-        }
+        if (presenceChanged) this.broadcastPresence();
     }
 
-    /**
-     * Starts the 2-second heartbeat loop that detects silent Airplane Mode drops within 6s.
-     */
     startHeartbeat() {
         if (this.heartbeatTimer) return;
-
         this.heartbeatTimer = setInterval(() => {
             const now = Date.now();
-
             for (const [connId, conn] of this.connections.entries()) {
                 if (now - conn.lastPong > HEARTBEAT_TIMEOUT_MS) {
                     this.removeConnection(connId, 'heartbeat timeout > 6s');
                     continue;
                 }
-
-                // Send application-level ping(ts) AND low-level WebSocket ping
                 this.safeSend(conn, { type: 'ping', ts: now });
                 try {
-                    if (conn.ws.readyState === WebSocket.OPEN) {
-                        conn.ws.ping();
-                    }
-                } catch (_) {
-                    // Handled on next cycle or error event
-                }
+                    if (conn.ws.readyState === WebSocket.OPEN) conn.ws.ping();
+                } catch (_) { }
             }
         }, HEARTBEAT_INTERVAL_MS);
     }
