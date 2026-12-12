@@ -12,1011 +12,1013 @@ endobj
 << /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
 endobj
 5 0 obj
-<< /Length 32692 >>
+<< /Length 32827 >>
 stream
 0.937 0.965 1.000 rg
 0.118 0.227 0.541 RG
 1.20 w
-34.00 769.89 527.28 50.00 re B
+34.00 756.89 527.28 63.00 re B
 0.118 0.227 0.541 rg
 BT /F2 12 Tf 44.00 805.89 Td (CSEN 503 Design Document: Real-Time Client-Server Messaging System) Tj ET
 0.118 0.161 0.231 rg
 BT /F1 11 Tf 44.00 790.89 Td (Repository: https://github.com/Blizarddd/Networks-Messaging-App  |  Node.js + WebSocket + SQLite) Tj ET
-0.200 0.255 0.333 rg
-BT /F1 11 Tf 44.00 775.89 Td (Team: Ziad Ahmed \(@Blizarddd\), Yassin Hatem \(@yassinhatem007\), Khaled Ibraheem, Nasr \(@nasr141\)) Tj ET
+0.118 0.161 0.231 rg
+BT /F1 11 Tf 44.00 776.89 Td (Team: Ziad Ahmed \(64-16064, @Blizarddd\)  |  Yassin Hatem \(64-16831, @yassinhatem007\)) Tj ET
+0.118 0.161 0.231 rg
+BT /F1 11 Tf 44.00 762.89 Td (          Khaled \(64-12407, @khaledibraheem120-pixel\)  |  Mahmoud Nasr \(61-5880, @nasr141\)) Tj ET
 0.937 0.965 1.000 rg
-34.00 743.39 527.28 17.50 re f
+34.00 730.39 527.28 17.50 re f
 0.118 0.227 0.541 rg
-34.00 743.39 3.50 17.50 re f
+34.00 730.39 3.50 17.50 re f
 0.118 0.227 0.541 rg
-BT /F2 11.5 Tf 43.00 747.69 Td (1. System Overview and IP Stack Layer Design Decisions) Tj ET
+BT /F2 11.5 Tf 43.00 734.69 Td (1. System Overview and IP Stack Layer Design Decisions) Tj ET
 0.973 0.980 0.988 rg
 0.580 0.639 0.722 RG
 0.80 w
-34.00 682.39 527.28 56.00 re B
+34.00 669.39 527.28 56.00 re B
 1.000 1.000 1.000 rg
 0.118 0.227 0.541 RG
-42.00 691.39 130.00 38.00 re B
+42.00 678.39 130.00 38.00 re B
 0.118 0.227 0.541 rg
-BT /F2 11 Tf 48.00 715.39 Td (Mobile Phones A-D) Tj ET
+BT /F2 11 Tf 48.00 702.39 Td (Mobile Phones A-D) Tj ET
 0.200 0.255 0.333 rg
-BT /F1 11 Tf 48.00 699.39 Td (Browser UI \(Proto A/B\)) Tj ET
-1.10 w 172.00 710.39 m 242.00 710.39 l S
+BT /F1 11 Tf 48.00 686.39 Td (Browser UI \(Proto A/B\)) Tj ET
+1.10 w 172.00 697.39 m 242.00 697.39 l S
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 178.00 715.39 Td (Wi-Fi LAN) Tj ET
+BT /F2 11 Tf 178.00 702.39 Td (Wi-Fi LAN) Tj ET
 0.278 0.333 0.412 rg
-BT /F1 11 Tf 178.00 697.39 Td (WS / TCP) Tj ET
+BT /F1 11 Tf 178.00 684.39 Td (WS / TCP) Tj ET
 1.000 1.000 1.000 rg
-242.00 691.39 168.00 38.00 re B
+242.00 678.39 168.00 38.00 re B
 0.118 0.227 0.541 rg
-BT /F2 11 Tf 249.00 715.39 Td (Node.js Server :3000) Tj ET
+BT /F2 11 Tf 249.00 702.39 Td (Node.js Server :3000) Tj ET
 0.200 0.255 0.333 rg
-BT /F1 11 Tf 249.00 699.39 Td (Router + Heartbeat + SSE) Tj ET
-1.10 w 410.00 710.39 m 434.00 710.39 l S
+BT /F1 11 Tf 249.00 686.39 Td (Router + Heartbeat + SSE) Tj ET
+1.10 w 410.00 697.39 m 434.00 697.39 l S
 1.000 1.000 1.000 rg
-434.00 691.39 119.00 38.00 re B
+434.00 678.39 119.00 38.00 re B
 0.118 0.227 0.541 rg
-BT /F2 11 Tf 441.00 715.39 Td (SQLite \(WAL\)) Tj ET
+BT /F2 11 Tf 441.00 702.39 Td (SQLite \(WAL\)) Tj ET
 0.200 0.255 0.333 rg
-BT /F1 11 Tf 441.00 699.39 Td (Users/Groups/Seq) Tj ET
+BT /F1 11 Tf 441.00 686.39 Td (Users/Groups/Seq) Tj ET
 0.118 0.227 0.541 rg
-BT /F2 11 Tf 34.00 663.39 Td (Network and Link Layer Design Decisions) Tj ET
+BT /F2 11 Tf 34.00 650.39 Td (Network and Link Layer Design Decisions) Tj ET
 0.118 0.227 0.541 rg
-36.50 651.19 3.20 3.20 re f
+36.50 638.19 3.20 3.20 re f
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 45.00 648.39 Td (Dedicated) Tj ET
+BT /F2 11 Tf 45.00 635.39 Td (Dedicated) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 100.63 648.39 Td (Local) Tj ET
+BT /F2 11 Tf 100.63 635.39 Td (Local) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 132.42 648.39 Td (Hotspot) Tj ET
+BT /F2 11 Tf 132.42 635.39 Td (Hotspot) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 177.02 648.39 Td (Topology:) Tj ET
+BT /F2 11 Tf 177.02 635.39 Td (Topology:) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 233.24 648.39 Td (The) Tj ET
+BT /F1 11 Tf 233.24 635.39 Td (The) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 255.25 648.39 Td (server) Tj ET
+BT /F1 11 Tf 255.25 635.39 Td (server) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 288.87 648.39 Td (laptop) Tj ET
+BT /F1 11 Tf 288.87 635.39 Td (laptop) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 321.89 648.39 Td (and) Tj ET
+BT /F1 11 Tf 321.89 635.39 Td (and) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 343.30 648.39 Td (smartphones) Tj ET
+BT /F1 11 Tf 343.30 635.39 Td (smartphones) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 409.94 648.39 Td (connect) Tj ET
+BT /F1 11 Tf 409.94 635.39 Td (connect) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 451.52 648.39 Td (to) Tj ET
+BT /F1 11 Tf 451.52 635.39 Td (to) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 463.75 648.39 Td (one) Tj ET
+BT /F1 11 Tf 463.75 635.39 Td (one) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 485.15 648.39 Td (dedicated) Tj ET
+BT /F1 11 Tf 485.15 635.39 Td (dedicated) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 634.89 Td (Wi-Fi) Tj ET
+BT /F1 11 Tf 45.00 621.89 Td (Wi-Fi) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 73.71 634.89 Td (hotspot) Tj ET
+BT /F1 11 Tf 73.71 621.89 Td (hotspot) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 112.85 634.89 Td (rather) Tj ET
+BT /F1 11 Tf 112.85 621.89 Td (rather) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 144.64 634.89 Td (than) Tj ET
+BT /F1 11 Tf 144.64 621.89 Td (than) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 169.10 634.89 Td (campus) Tj ET
+BT /F1 11 Tf 169.10 621.89 Td (campus) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 210.67 634.89 Td (Wi-Fi,) Tj ET
+BT /F1 11 Tf 210.67 621.89 Td (Wi-Fi,) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 242.44 634.89 Td (preventing) Tj ET
+BT /F1 11 Tf 242.44 621.89 Td (preventing) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 296.86 634.89 Td (Access) Tj ET
+BT /F1 11 Tf 296.86 621.89 Td (Access) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 335.37 634.89 Td (Point) Tj ET
+BT /F1 11 Tf 335.37 621.89 Td (Point) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 363.49 634.89 Td (\(AP\)) Tj ET
+BT /F1 11 Tf 363.49 621.89 Td (\(AP\)) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 388.55 634.89 Td (client) Tj ET
+BT /F1 11 Tf 388.55 621.89 Td (client) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 417.28 634.89 Td (isolation) Tj ET
+BT /F1 11 Tf 417.28 621.89 Td (isolation) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 460.69 634.89 Td (from) Tj ET
+BT /F1 11 Tf 460.69 621.89 Td (from) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 485.75 634.89 Td (blocking) Tj ET
+BT /F1 11 Tf 485.75 621.89 Td (blocking) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 621.39 Td (device-to-device) Tj ET
+BT /F1 11 Tf 45.00 608.39 Td (device-to-device) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 128.14 621.39 Td (LAN) Tj ET
+BT /F1 11 Tf 128.14 608.39 Td (LAN) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 152.59 621.39 Td (packets.) Tj ET
+BT /F1 11 Tf 152.59 608.39 Td (packets.) Tj ET
 0.118 0.227 0.541 rg
-36.50 608.09 3.20 3.20 re f
+36.50 595.09 3.20 3.20 re f
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 45.00 605.29 Td (Wildcard) Tj ET
+BT /F2 11 Tf 45.00 592.29 Td (Wildcard) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 94.51 605.29 Td (Binding) Tj ET
+BT /F2 11 Tf 94.51 592.29 Td (Binding) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 138.51 605.29 Td (&) Tj ET
+BT /F2 11 Tf 138.51 592.29 Td (&) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 149.51 605.29 Td (LAN) Tj ET
+BT /F2 11 Tf 149.51 592.29 Td (LAN) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 175.17 605.29 Td (IPv4) Tj ET
+BT /F2 11 Tf 175.17 592.29 Td (IPv4) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 200.86 605.29 Td (Auto-Discovery:) Tj ET
+BT /F2 11 Tf 200.86 592.29 Td (Auto-Discovery:) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 288.87 605.29 Td (The) Tj ET
+BT /F1 11 Tf 288.87 592.29 Td (The) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 310.88 605.29 Td (server) Tj ET
+BT /F1 11 Tf 310.88 592.29 Td (server) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 344.50 605.29 Td (binds) Tj ET
+BT /F1 11 Tf 344.50 592.29 Td (binds) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 373.84 605.29 Td (to) Tj ET
+BT /F1 11 Tf 373.84 592.29 Td (to) Tj ET
 0.945 0.961 0.976 rg
-385.08 602.99 81.20 12.20 re f
+385.08 589.99 81.20 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 386.08 605.29 Td (0.0.0.0:3000) Tj ET
+BT /F3 11 Tf 386.08 592.29 Td (0.0.0.0:3000) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 468.33 605.29 Td (\(all) Tj ET
+BT /F1 11 Tf 468.33 592.29 Td (\(all) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 486.06 605.29 Td (interfaces\)) Tj ET
+BT /F1 11 Tf 486.06 592.29 Td (interfaces\)) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 591.79 Td (instead) Tj ET
+BT /F1 11 Tf 45.00 578.79 Td (instead) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 83.52 591.79 Td (of) Tj ET
+BT /F1 11 Tf 83.52 578.79 Td (of) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 95.75 591.79 Td (loopback) Tj ET
+BT /F1 11 Tf 95.75 578.79 Td (loopback) Tj ET
 0.945 0.961 0.976 rg
-141.83 589.49 61.40 12.20 re f
+141.83 576.49 61.40 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 142.83 591.79 Td (127.0.0.1) Tj ET
+BT /F3 11 Tf 142.83 578.79 Td (127.0.0.1) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 202.23 591.79 Td (,) Tj ET
+BT /F1 11 Tf 202.23 578.79 Td (,) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 208.35 591.79 Td (inspects) Tj ET
+BT /F1 11 Tf 208.35 578.79 Td (inspects) Tj ET
 0.945 0.961 0.976 rg
-250.76 589.49 147.20 12.20 re f
+250.76 576.49 147.20 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 251.76 591.79 Td (os.networkInterfaces\(\)) Tj ET
+BT /F3 11 Tf 251.76 578.79 Td (os.networkInterfaces\(\)) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 400.01 591.79 Td (to) Tj ET
+BT /F1 11 Tf 400.01 578.79 Td (to) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 412.25 591.79 Td (prioritize) Tj ET
+BT /F1 11 Tf 412.25 578.79 Td (prioritize) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 456.86 591.79 Td (physical) Tj ET
+BT /F1 11 Tf 456.86 578.79 Td (physical) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 499.65 591.79 Td (Wi-Fi) Tj ET
+BT /F1 11 Tf 499.65 578.79 Td (Wi-Fi) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 578.29 Td (adapters) Tj ET
+BT /F1 11 Tf 45.00 565.29 Td (adapters) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 90.86 578.29 Td (over) Tj ET
+BT /F1 11 Tf 90.86 565.29 Td (over) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 115.31 578.29 Td (virtual) Tj ET
+BT /F1 11 Tf 115.31 565.29 Td (virtual) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 147.71 578.29 Td (WSL/Hyper-V) Tj ET
+BT /F1 11 Tf 147.71 565.29 Td (WSL/Hyper-V) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 218.00 578.29 Td (adapters,) Tj ET
+BT /F1 11 Tf 218.00 565.29 Td (adapters,) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 266.91 578.29 Td (and) Tj ET
+BT /F1 11 Tf 266.91 565.29 Td (and) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 288.32 578.29 Td (prints) Tj ET
+BT /F1 11 Tf 288.32 565.29 Td (prints) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 318.27 578.29 Td (its) Tj ET
+BT /F1 11 Tf 318.27 565.29 Td (its) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 332.33 578.29 Td (LAN) Tj ET
+BT /F1 11 Tf 332.33 565.29 Td (LAN) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 356.78 578.29 Td (join) Tj ET
+BT /F1 11 Tf 356.78 565.29 Td (join) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 376.96 578.29 Td (URL) Tj ET
+BT /F1 11 Tf 376.96 565.29 Td (URL) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 402.02 578.29 Td (and) Tj ET
+BT /F1 11 Tf 402.02 565.29 Td (and) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 423.42 578.29 Td (scannable) Tj ET
+BT /F1 11 Tf 423.42 565.29 Td (scannable) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 476.62 578.29 Td (terminal) Tj ET
+BT /F1 11 Tf 476.62 565.29 Td (terminal) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 518.79 578.29 Td (QR) Tj ET
+BT /F1 11 Tf 518.79 565.29 Td (QR) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 564.79 Td (code) Tj ET
+BT /F1 11 Tf 45.00 551.79 Td (code) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 71.91 564.79 Td (on) Tj ET
+BT /F1 11 Tf 71.91 551.79 Td (on) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 87.20 564.79 Td (startup.) Tj ET
+BT /F1 11 Tf 87.20 551.79 Td (startup.) Tj ET
 0.118 0.227 0.541 rg
-36.50 551.49 3.20 3.20 re f
+36.50 538.49 3.20 3.20 re f
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 45.00 548.69 Td (Zero-Config) Tj ET
+BT /F2 11 Tf 45.00 535.69 Td (Zero-Config) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 110.38 548.69 Td (Mobile) Tj ET
+BT /F2 11 Tf 110.38 535.69 Td (Mobile) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 148.28 548.69 Td (Onboarding:) Tj ET
+BT /F2 11 Tf 148.28 535.69 Td (Onboarding:) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 217.34 548.69 Td (Phone) Tj ET
+BT /F1 11 Tf 217.34 535.69 Td (Phone) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 252.20 548.69 Td (browsers) Tj ET
+BT /F1 11 Tf 252.20 535.69 Td (browsers) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 299.87 548.69 Td (derive) Tj ET
+BT /F1 11 Tf 299.87 535.69 Td (derive) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 332.88 548.69 Td (the) Tj ET
+BT /F1 11 Tf 332.88 535.69 Td (the) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 351.23 548.69 Td (WebSocket) Tj ET
+BT /F1 11 Tf 351.23 535.69 Td (WebSocket) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 410.53 548.69 Td (URL) Tj ET
+BT /F1 11 Tf 410.53 535.69 Td (URL) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 435.59 548.69 Td (dynamically) Tj ET
+BT /F1 11 Tf 435.59 535.69 Td (dynamically) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 496.10 548.69 Td (from) Tj ET
+BT /F1 11 Tf 496.10 535.69 Td (from) Tj ET
 0.945 0.961 0.976 rg
-44.00 532.89 87.80 12.20 re f
+44.00 519.89 87.80 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 45.00 535.19 Td (location.host) Tj ET
+BT /F3 11 Tf 45.00 522.19 Td (location.host) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 133.86 535.19 Td (and) Tj ET
+BT /F1 11 Tf 133.86 522.19 Td (and) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 155.26 535.19 Td (offer) Tj ET
+BT /F1 11 Tf 155.26 522.19 Td (offer) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 180.33 535.19 Td (an) Tj ET
+BT /F1 11 Tf 180.33 522.19 Td (an) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 195.62 535.19 Td (offline) Tj ET
+BT /F1 11 Tf 195.62 522.19 Td (offline) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 228.03 535.19 Td (server-rendered) Tj ET
+BT /F1 11 Tf 228.03 522.19 Td (server-rendered) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 309.33 535.19 Td (SVG) Tj ET
+BT /F1 11 Tf 309.33 522.19 Td (SVG) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 335.62 535.19 Td (QR) Tj ET
+BT /F1 11 Tf 335.62 522.19 Td (QR) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 355.18 535.19 Td (modal) Tj ET
+BT /F1 11 Tf 355.18 522.19 Td (modal) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 388.19 535.19 Td (\() Tj ET
+BT /F1 11 Tf 388.19 522.19 Td (\() Tj ET
 0.945 0.961 0.976 rg
-390.85 532.89 107.60 12.20 re f
+390.85 519.89 107.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 391.85 535.19 Td (/api/server-info) Tj ET
+BT /F3 11 Tf 391.85 522.19 Td (/api/server-info) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 497.45 535.19 Td (\),) Tj ET
+BT /F1 11 Tf 497.45 522.19 Td (\),) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 507.23 535.19 Td (requiring) Tj ET
+BT /F1 11 Tf 507.23 522.19 Td (requiring) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 521.69 Td (zero) Tj ET
+BT /F1 11 Tf 45.00 508.69 Td (zero) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 69.45 521.69 Td (app) Tj ET
+BT /F1 11 Tf 69.45 508.69 Td (app) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 90.86 521.69 Td (installs) Tj ET
+BT /F1 11 Tf 90.86 508.69 Td (installs) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 127.53 521.69 Td (or) Tj ET
+BT /F1 11 Tf 127.53 508.69 Td (or) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 140.37 521.69 Td (IP) Tj ET
+BT /F1 11 Tf 140.37 508.69 Td (IP) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 153.82 521.69 Td (config) Tj ET
+BT /F1 11 Tf 153.82 508.69 Td (config) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 186.23 521.69 Td (edits.) Tj ET
+BT /F1 11 Tf 186.23 508.69 Td (edits.) Tj ET
 0.118 0.227 0.541 rg
-BT /F2 11 Tf 34.00 503.59 Td (Transport Layer Design Decisions) Tj ET
+BT /F2 11 Tf 34.00 490.59 Td (Transport Layer Design Decisions) Tj ET
 0.118 0.227 0.541 rg
-36.50 491.39 3.20 3.20 re f
+36.50 478.39 3.20 3.20 re f
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 45.00 488.59 Td (WebSocket) Tj ET
+BT /F2 11 Tf 45.00 475.59 Td (WebSocket) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 107.35 488.59 Td (\(RFC) Tj ET
+BT /F2 11 Tf 107.35 475.59 Td (\(RFC) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 136.67 488.59 Td (6455\)) Tj ET
+BT /F2 11 Tf 136.67 475.59 Td (6455\)) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 167.86 488.59 Td (over) Tj ET
+BT /F2 11 Tf 167.86 475.59 Td (over) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 194.15 488.59 Td (Persistent) Tj ET
+BT /F2 11 Tf 194.15 475.59 Td (Persistent) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 250.39 488.59 Td (TCP:) Tj ET
+BT /F2 11 Tf 250.39 475.59 Td (TCP:) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 279.11 488.59 Td (Browsers) Tj ET
+BT /F1 11 Tf 279.11 475.59 Td (Browsers) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 328.01 488.59 Td (prohibit) Tj ET
+BT /F1 11 Tf 328.01 475.59 Td (prohibit) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 367.13 488.59 Td (raw) Tj ET
+BT /F1 11 Tf 367.13 475.59 Td (raw) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 387.91 488.59 Td (TCP/UDP) Tj ET
+BT /F1 11 Tf 387.91 475.59 Td (TCP/UDP) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 439.25 488.59 Td (sockets.) Tj ET
+BT /F1 11 Tf 439.25 475.59 Td (sockets.) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 482.66 488.59 Td (Upgrading) Tj ET
+BT /F1 11 Tf 482.66 475.59 Td (Upgrading) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 475.09 Td (HTTP) Tj ET
+BT /F1 11 Tf 45.00 462.09 Td (HTTP) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 76.78 475.09 Td (to) Tj ET
+BT /F1 11 Tf 76.78 462.09 Td (to) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 89.01 475.09 Td (WebSocket) Tj ET
+BT /F1 11 Tf 89.01 462.09 Td (WebSocket) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 148.31 475.09 Td (establishes) Tj ET
+BT /F1 11 Tf 148.31 462.09 Td (establishes) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 206.39 475.09 Td (one) Tj ET
+BT /F1 11 Tf 206.39 462.09 Td (one) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 227.80 475.09 Td (full-duplex) Tj ET
+BT /F1 11 Tf 227.80 462.09 Td (full-duplex) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 280.98 475.09 Td (TCP) Tj ET
+BT /F1 11 Tf 280.98 462.09 Td (TCP) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 306.04 475.09 Td (connection) Tj ET
+BT /F1 11 Tf 306.04 462.09 Td (connection) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 362.29 475.09 Td (per) Tj ET
+BT /F1 11 Tf 362.29 462.09 Td (per) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 381.25 475.09 Td (phone) Tj ET
+BT /F1 11 Tf 381.25 462.09 Td (phone) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 414.89 475.09 Td (while) Tj ET
+BT /F1 11 Tf 414.89 462.09 Td (while) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 443.00 475.09 Td (preserving) Tj ET
+BT /F1 11 Tf 443.00 462.09 Td (preserving) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 497.41 475.09 Td (discrete) Tj ET
+BT /F1 11 Tf 497.41 462.09 Td (discrete) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 461.59 Td (frame) Tj ET
+BT /F1 11 Tf 45.00 448.59 Td (frame) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 76.17 461.59 Td (boundaries) Tj ET
+BT /F1 11 Tf 76.17 448.59 Td (boundaries) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 133.65 461.59 Td (so) Tj ET
+BT /F1 11 Tf 133.65 448.59 Td (so) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 148.32 461.59 Td (rapid) Tj ET
+BT /F1 11 Tf 148.32 448.59 Td (rapid) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 175.83 461.59 Td (sends) Tj ET
+BT /F1 11 Tf 175.83 448.59 Td (sends) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 208.24 461.59 Td (never) Tj ET
+BT /F1 11 Tf 208.24 448.59 Td (never) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 238.81 461.59 Td (merge) Tj ET
+BT /F1 11 Tf 238.81 448.59 Td (merge) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 273.04 461.59 Td (or) Tj ET
+BT /F1 11 Tf 273.04 448.59 Td (or) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 285.88 461.59 Td (split) Tj ET
+BT /F1 11 Tf 285.88 448.59 Td (split) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 308.49 461.59 Td (as) Tj ET
+BT /F1 11 Tf 308.49 448.59 Td (as) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 323.17 461.59 Td (in) Tj ET
+BT /F1 11 Tf 323.17 448.59 Td (in) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 334.78 461.59 Td (raw) Tj ET
+BT /F1 11 Tf 334.78 448.59 Td (raw) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 355.56 461.59 Td (TCP) Tj ET
+BT /F1 11 Tf 355.56 448.59 Td (TCP) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 380.62 461.59 Td (byte) Tj ET
+BT /F1 11 Tf 380.62 448.59 Td (byte) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 404.47 461.59 Td (streams.) Tj ET
+BT /F1 11 Tf 404.47 448.59 Td (streams.) Tj ET
 0.118 0.227 0.541 rg
-36.50 448.29 3.20 3.20 re f
+36.50 435.29 3.20 3.20 re f
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 45.00 445.49 Td (Non-Blocking) Tj ET
+BT /F2 11 Tf 45.00 432.49 Td (Non-Blocking) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 119.56 445.49 Td (Concurrency) Tj ET
+BT /F2 11 Tf 119.56 432.49 Td (Concurrency) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 190.46 445.49 Td (&) Tj ET
+BT /F2 11 Tf 190.46 432.49 Td (&) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 201.46 445.49 Td (Closed-Socket) Tj ET
+BT /F2 11 Tf 201.46 432.49 Td (Closed-Socket) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 280.93 445.49 Td (Isolation:) Tj ET
+BT /F2 11 Tf 280.93 432.49 Td (Isolation:) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 332.88 445.49 Td (Node.js) Tj ET
+BT /F1 11 Tf 332.88 432.49 Td (Node.js) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 373.23 445.49 Td (serves) Tj ET
+BT /F1 11 Tf 373.23 432.49 Td (serves) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 408.68 445.49 Td (all) Tj ET
+BT /F1 11 Tf 408.68 432.49 Td (all) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 422.74 445.49 Td (sockets) Tj ET
+BT /F1 11 Tf 422.74 432.49 Td (sockets) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 463.09 445.49 Td (asynchronously) Tj ET
+BT /F1 11 Tf 463.09 432.49 Td (asynchronously) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 542.56 445.49 Td (on) Tj ET
+BT /F1 11 Tf 542.56 432.49 Td (on) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 431.99 Td (one) Tj ET
+BT /F1 11 Tf 45.00 418.99 Td (one) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 66.41 431.99 Td (event) Tj ET
+BT /F1 11 Tf 66.41 418.99 Td (event) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 96.37 431.99 Td (loop.) Tj ET
+BT /F1 11 Tf 96.37 418.99 Td (loop.) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 123.28 431.99 Td (Every) Tj ET
+BT /F1 11 Tf 123.28 418.99 Td (Every) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 154.45 431.99 Td (frame) Tj ET
+BT /F1 11 Tf 154.45 418.99 Td (frame) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 185.62 431.99 Td (handler) Tj ET
+BT /F1 11 Tf 185.62 418.99 Td (handler) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 225.37 431.99 Td (runs) Tj ET
+BT /F1 11 Tf 225.37 418.99 Td (runs) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 249.82 431.99 Td (inside) Tj ET
+BT /F1 11 Tf 249.82 418.99 Td (inside) Tj ET
 0.945 0.961 0.976 rg
-280.61 429.69 61.40 12.20 re f
+280.61 416.69 61.40 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 281.61 431.99 Td (try/catch) Tj ET
+BT /F3 11 Tf 281.61 418.99 Td (try/catch) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 341.01 431.99 Td (,) Tj ET
+BT /F1 11 Tf 341.01 418.99 Td (,) Tj ET
 0.945 0.961 0.976 rg
-346.13 429.69 54.80 12.20 re f
+346.13 416.69 54.80 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 347.13 431.99 Td (safeSend) Tj ET
+BT /F3 11 Tf 347.13 418.99 Td (safeSend) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 402.98 431.99 Td (checks) Tj ET
+BT /F1 11 Tf 402.98 418.99 Td (checks) Tj ET
 0.945 0.961 0.976 rg
-439.27 429.69 68.00 12.20 re f
+439.27 416.69 68.00 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 440.27 431.99 Td (readyState) Tj ET
+BT /F3 11 Tf 440.27 418.99 Td (readyState) Tj ET
 0.945 0.961 0.976 rg
-511.87 429.69 21.80 12.20 re f
+511.87 416.69 21.80 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 512.87 431.99 Td (===) Tj ET
+BT /F3 11 Tf 512.87 418.99 Td (===) Tj ET
 0.945 0.961 0.976 rg
-44.00 416.19 28.40 12.20 re f
+44.00 403.19 28.40 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 45.00 418.49 Td (OPEN) Tj ET
+BT /F3 11 Tf 45.00 405.49 Td (OPEN) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 71.40 418.49 Td (,) Tj ET
+BT /F1 11 Tf 71.40 405.49 Td (,) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 77.52 418.49 Td (and) Tj ET
+BT /F1 11 Tf 77.52 405.49 Td (and) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 98.92 418.49 Td (an) Tj ET
+BT /F1 11 Tf 98.92 405.49 Td (an) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 114.21 418.49 Td (idempotent) Tj ET
+BT /F1 11 Tf 114.21 405.49 Td (idempotent) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 171.69 418.49 Td (cleanup) Tj ET
+BT /F1 11 Tf 171.69 405.49 Td (cleanup) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 213.27 418.49 Td (routine) Tj ET
+BT /F1 11 Tf 213.27 405.49 Td (routine) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 249.95 418.49 Td (handles) Tj ET
+BT /F1 11 Tf 249.95 405.49 Td (handles) Tj ET
 0.945 0.961 0.976 rg
-290.53 416.19 35.00 12.20 re f
+290.53 403.19 35.00 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 291.53 418.49 Td (close) Tj ET
+BT /F3 11 Tf 291.53 405.49 Td (close) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 327.59 418.49 Td (and) Tj ET
+BT /F1 11 Tf 327.59 405.49 Td (and) Tj ET
 0.945 0.961 0.976 rg
-348.00 416.19 35.00 12.20 re f
+348.00 403.19 35.00 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 349.00 418.49 Td (error) Tj ET
+BT /F3 11 Tf 349.00 405.49 Td (error) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 385.05 418.49 Td (events) Tj ET
+BT /F1 11 Tf 385.05 405.49 Td (events) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 420.52 418.49 Td (without) Tj ET
+BT /F1 11 Tf 420.52 405.49 Td (without) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 458.42 418.49 Td (disrupting) Tj ET
+BT /F1 11 Tf 458.42 405.49 Td (disrupting) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 509.17 418.49 Td (active) Tj ET
+BT /F1 11 Tf 509.17 405.49 Td (active) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 404.99 Td (peers.) Tj ET
+BT /F1 11 Tf 45.00 391.99 Td (peers.) Tj ET
 0.118 0.227 0.541 rg
-36.50 391.69 3.20 3.20 re f
+36.50 378.69 3.20 3.20 re f
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 45.00 388.89 Td (Application-Level) Tj ET
+BT /F2 11 Tf 45.00 375.89 Td (Application-Level) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 139.74 388.89 Td (Heartbeat) Tj ET
+BT /F2 11 Tf 139.74 375.89 Td (Heartbeat) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 193.53 388.89 Td (&) Tj ET
+BT /F2 11 Tf 193.53 375.89 Td (&) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 204.53 388.89 Td (Fast) Tj ET
+BT /F2 11 Tf 204.53 375.89 Td (Fast) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 230.21 388.89 Td (Reconnect:) Tj ET
+BT /F2 11 Tf 230.21 375.89 Td (Reconnect:) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 293.16 388.89 Td (Airplane) Tj ET
+BT /F1 11 Tf 293.16 375.89 Td (Airplane) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 336.57 388.89 Td (mode) Tj ET
+BT /F1 11 Tf 336.57 375.89 Td (mode) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 367.13 388.89 Td (cuts) Tj ET
+BT /F1 11 Tf 367.13 375.89 Td (cuts) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 390.37 388.89 Td (radio) Tj ET
+BT /F1 11 Tf 390.37 375.89 Td (radio) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 417.88 388.89 Td (links) Tj ET
+BT /F1 11 Tf 417.88 375.89 Td (links) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 442.94 388.89 Td (without) Tj ET
+BT /F1 11 Tf 442.94 375.89 Td (without) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 480.84 388.89 Td (sending) Tj ET
+BT /F1 11 Tf 480.84 375.89 Td (sending) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 522.42 388.89 Td (a) Tj ET
+BT /F1 11 Tf 522.42 375.89 Td (a) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 531.60 388.89 Td (TCP) Tj ET
+BT /F1 11 Tf 531.60 375.89 Td (TCP) Tj ET
 0.945 0.961 0.976 rg
-44.00 373.09 21.80 12.20 re f
+44.00 360.09 21.80 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 45.00 375.39 Td (FIN) Tj ET
+BT /F3 11 Tf 45.00 362.39 Td (FIN) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 64.80 375.39 Td (.) Tj ET
+BT /F1 11 Tf 64.80 362.39 Td (.) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 70.92 375.39 Td (The) Tj ET
+BT /F1 11 Tf 70.92 362.39 Td (The) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 92.93 375.39 Td (server) Tj ET
+BT /F1 11 Tf 92.93 362.39 Td (server) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 126.54 375.39 Td (sends) Tj ET
+BT /F1 11 Tf 126.54 362.39 Td (sends) Tj ET
 0.945 0.961 0.976 rg
-157.95 373.09 54.80 12.20 re f
+157.95 360.09 54.80 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 158.95 375.39 Td (PING\(ts\)) Tj ET
+BT /F3 11 Tf 158.95 362.39 Td (PING\(ts\)) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 214.81 375.39 Td (every) Tj ET
+BT /F1 11 Tf 214.81 362.39 Td (every) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 244.76 375.39 Td (2) Tj ET
+BT /F2 11 Tf 244.76 362.39 Td (2) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 253.93 375.39 Td (s) Tj ET
+BT /F2 11 Tf 253.93 362.39 Td (s) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 263.11 375.39 Td (and) Tj ET
+BT /F1 11 Tf 263.11 362.39 Td (and) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 284.51 375.39 Td (evicts) Tj ET
+BT /F1 11 Tf 284.51 362.39 Td (evicts) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 315.69 375.39 Td (sockets) Tj ET
+BT /F1 11 Tf 315.69 362.39 Td (sockets) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 356.04 375.39 Td (silent) Tj ET
+BT /F1 11 Tf 356.04 362.39 Td (silent) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 384.77 375.39 Td (for) Tj ET
+BT /F1 11 Tf 384.77 362.39 Td (for) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 400.66 375.39 Td (>) Tj ET
+BT /F2 11 Tf 400.66 362.39 Td (>) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 410.14 375.39 Td (6) Tj ET
+BT /F2 11 Tf 410.14 362.39 Td (6) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 419.32 375.39 Td (s) Tj ET
+BT /F2 11 Tf 419.32 362.39 Td (s) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 428.49 375.39 Td (\(updating) Tj ET
+BT /F1 11 Tf 428.49 362.39 Td (\(updating) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 477.41 375.39 Td (counts) Tj ET
+BT /F1 11 Tf 477.41 362.39 Td (counts) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 512.87 375.39 Td (in) Tj ET
+BT /F1 11 Tf 512.87 362.39 Td (in) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 524.49 375.39 Td (<) Tj ET
+BT /F1 11 Tf 524.49 362.39 Td (<) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 533.97 375.39 Td (8) Tj ET
+BT /F1 11 Tf 533.97 362.39 Td (8) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 543.15 375.39 Td (s\).) Tj ET
+BT /F1 11 Tf 543.15 362.39 Td (s\).) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 361.89 Td (Clients) Tj ET
+BT /F1 11 Tf 45.00 348.89 Td (Clients) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 81.67 361.89 Td (run) Tj ET
+BT /F1 11 Tf 81.67 348.89 Td (run) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 100.63 361.89 Td (a) Tj ET
+BT /F1 11 Tf 100.63 348.89 Td (a) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 109.80 361.89 Td (1) Tj ET
+BT /F2 11 Tf 109.80 348.89 Td (1) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 118.98 361.89 Td (s) Tj ET
+BT /F2 11 Tf 118.98 348.89 Td (s) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 128.15 361.89 Td (watchdog) Tj ET
+BT /F1 11 Tf 128.15 348.89 Td (watchdog) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 178.29 361.89 Td (and) Tj ET
+BT /F1 11 Tf 178.29 348.89 Td (and) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 199.69 361.89 Td (reconnect) Tj ET
+BT /F1 11 Tf 199.69 348.89 Td (reconnect) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 251.05 361.89 Td (via) Tj ET
+BT /F1 11 Tf 251.05 348.89 Td (via) Tj ET
 0.945 0.961 0.976 rg
-267.17 359.59 21.80 12.20 re f
+267.17 346.59 21.80 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 268.17 361.89 Td (0.5) Tj ET
+BT /F3 11 Tf 268.17 348.89 Td (0.5) Tj ET
 0.945 0.961 0.976 rg
-293.57 359.59 8.60 12.20 re f
+293.57 346.59 8.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 294.57 361.89 Td (s) Tj ET
+BT /F3 11 Tf 294.57 348.89 Td (s) Tj ET
 0.945 0.961 0.976 rg
-306.77 359.59 15.20 12.20 re f
+306.77 346.59 15.20 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 307.77 361.89 Td (->) Tj ET
+BT /F3 11 Tf 307.77 348.89 Td (->) Tj ET
 0.945 0.961 0.976 rg
-326.57 359.59 8.60 12.20 re f
+326.57 346.59 8.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 327.57 361.89 Td (1) Tj ET
+BT /F3 11 Tf 327.57 348.89 Td (1) Tj ET
 0.945 0.961 0.976 rg
-339.77 359.59 8.60 12.20 re f
+339.77 346.59 8.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 340.77 361.89 Td (s) Tj ET
+BT /F3 11 Tf 340.77 348.89 Td (s) Tj ET
 0.945 0.961 0.976 rg
-352.97 359.59 15.20 12.20 re f
+352.97 346.59 15.20 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 353.97 361.89 Td (->) Tj ET
+BT /F3 11 Tf 353.97 348.89 Td (->) Tj ET
 0.945 0.961 0.976 rg
-372.77 359.59 8.60 12.20 re f
+372.77 346.59 8.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 373.77 361.89 Td (2) Tj ET
+BT /F3 11 Tf 373.77 348.89 Td (2) Tj ET
 0.945 0.961 0.976 rg
-385.97 359.59 8.60 12.20 re f
+385.97 346.59 8.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 386.97 361.89 Td (s) Tj ET
+BT /F3 11 Tf 386.97 348.89 Td (s) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 396.63 361.89 Td (backoff) Tj ET
+BT /F1 11 Tf 396.63 348.89 Td (backoff) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 435.15 361.89 Td (plus) Tj ET
+BT /F1 11 Tf 435.15 348.89 Td (plus) Tj ET
 0.945 0.961 0.976 rg
-457.38 359.59 41.60 12.20 re f
+457.38 346.59 41.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 458.38 361.89 Td (online) Tj ET
+BT /F3 11 Tf 458.38 348.89 Td (online) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 501.04 361.89 Td (and) Tj ET
+BT /F1 11 Tf 501.04 348.89 Td (and) Tj ET
 0.945 0.961 0.976 rg
-44.00 346.09 107.60 12.20 re f
+44.00 333.09 107.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 45.00 348.39 Td (visibilitychange) Tj ET
+BT /F3 11 Tf 45.00 335.39 Td (visibilitychange) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 153.66 348.39 Td (hooks.) Tj ET
+BT /F1 11 Tf 153.66 335.39 Td (hooks.) Tj ET
 0.118 0.227 0.541 rg
-36.50 335.09 3.20 3.20 re f
+36.50 322.09 3.20 3.20 re f
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 45.00 332.29 Td (Real-Time) Tj ET
+BT /F2 11 Tf 45.00 319.29 Td (Real-Time) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 100.63 332.29 Td (SSE) Tj ET
+BT /F2 11 Tf 100.63 319.29 Td (SSE) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 125.70 332.29 Td (Metrics) Tj ET
+BT /F2 11 Tf 125.70 319.29 Td (Metrics) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 167.27 332.29 Td (&) Tj ET
+BT /F2 11 Tf 167.27 319.29 Td (&) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 178.27 332.29 Td (Single-Clock) Tj ET
+BT /F2 11 Tf 178.27 319.29 Td (Single-Clock) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 247.95 332.29 Td (RTT:) Tj ET
+BT /F2 11 Tf 247.95 319.29 Td (RTT:) Tj ET
 0.945 0.961 0.976 rg
-275.06 329.99 54.80 12.20 re f
+275.06 316.99 54.80 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 276.06 332.29 Td (/metrics) Tj ET
+BT /F3 11 Tf 276.06 319.29 Td (/metrics) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 331.91 332.29 Td (streams) Tj ET
+BT /F1 11 Tf 331.91 319.29 Td (streams) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 374.09 332.29 Td (active) Tj ET
+BT /F1 11 Tf 374.09 319.29 Td (active) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 405.88 332.29 Td (connections,) Tj ET
+BT /F1 11 Tf 405.88 319.29 Td (connections,) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 470.69 332.29 Td (sliding-window) Tj ET
+BT /F1 11 Tf 470.69 319.29 Td (sliding-window) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 318.79 Td (msgs/s,) Tj ET
+BT /F1 11 Tf 45.00 305.79 Td (msgs/s,) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 85.95 318.79 Td (bytes/s,) Tj ET
+BT /F1 11 Tf 85.95 305.79 Td (bytes/s,) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 126.92 318.79 Td (and) Tj ET
+BT /F1 11 Tf 126.92 305.79 Td (and) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 148.32 318.79 Td (protocol) Tj ET
+BT /F1 11 Tf 148.32 305.79 Td (protocol) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 190.51 318.79 Td (counts) Tj ET
+BT /F1 11 Tf 190.51 305.79 Td (counts) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 225.97 318.79 Td (every) Tj ET
+BT /F1 11 Tf 225.97 305.79 Td (every) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 255.93 318.79 Td (1) Tj ET
+BT /F1 11 Tf 255.93 305.79 Td (1) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 265.10 318.79 Td (s) Tj ET
+BT /F1 11 Tf 265.10 305.79 Td (s) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 273.66 318.79 Td (over) Tj ET
+BT /F1 11 Tf 273.66 305.79 Td (over) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 298.11 318.79 Td (HTTP) Tj ET
+BT /F1 11 Tf 298.11 305.79 Td (HTTP) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 329.89 318.79 Td (SSE) Tj ET
+BT /F1 11 Tf 329.89 305.79 Td (SSE) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 354.96 318.79 Td (\(avoiding) Tj ET
+BT /F1 11 Tf 354.96 305.79 Td (\(avoiding) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 402.64 318.79 Td (WebSocket) Tj ET
+BT /F1 11 Tf 402.64 305.79 Td (WebSocket) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 461.94 318.79 Td (count) Tj ET
+BT /F1 11 Tf 461.94 305.79 Td (count) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 491.91 318.79 Td (inflation\).) Tj ET
+BT /F1 11 Tf 491.91 305.79 Td (inflation\).) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 305.29 Td (Latency) Tj ET
+BT /F1 11 Tf 45.00 292.29 Td (Latency) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 86.58 305.29 Td (is) Tj ET
+BT /F1 11 Tf 86.58 292.29 Td (is) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 97.58 305.29 Td (computed) Tj ET
+BT /F1 11 Tf 97.58 292.29 Td (computed) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 148.94 305.29 Td (strictly) Tj ET
+BT /F1 11 Tf 148.94 292.29 Td (strictly) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 183.16 305.29 Td (on) Tj ET
+BT /F1 11 Tf 183.16 292.29 Td (on) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 198.45 305.29 Td (the) Tj ET
+BT /F1 11 Tf 198.45 292.29 Td (the) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 216.80 305.29 Td (server) Tj ET
+BT /F1 11 Tf 216.80 292.29 Td (server) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 250.41 305.29 Td (clock) Tj ET
+BT /F1 11 Tf 250.41 292.29 Td (clock) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 278.53 305.29 Td (\() Tj ET
+BT /F1 11 Tf 278.53 292.29 Td (\() Tj ET
 0.945 0.961 0.976 rg
-281.19 302.99 21.80 12.20 re f
+281.19 289.99 21.80 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 282.19 305.29 Td (now) Tj ET
+BT /F3 11 Tf 282.19 292.29 Td (now) Tj ET
 0.945 0.961 0.976 rg
-307.59 302.99 8.60 12.20 re f
+307.59 289.99 8.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 308.59 305.29 Td (-) Tj ET
+BT /F3 11 Tf 308.59 292.29 Td (-) Tj ET
 0.945 0.961 0.976 rg
-320.79 302.99 68.00 12.20 re f
+320.79 289.99 68.00 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 321.79 305.29 Td (pingSentTs) Tj ET
+BT /F3 11 Tf 321.79 292.29 Td (pingSentTs) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 387.79 305.29 Td (\)) Tj ET
+BT /F1 11 Tf 387.79 292.29 Td (\)) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 394.51 305.29 Td (to) Tj ET
+BT /F1 11 Tf 394.51 292.29 Td (to) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 406.75 305.29 Td (eliminate) Tj ET
+BT /F1 11 Tf 406.75 292.29 Td (eliminate) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 453.82 305.29 Td (phone-to-laptop) Tj ET
+BT /F1 11 Tf 453.82 292.29 Td (phone-to-laptop) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 533.92 305.29 Td (clock) Tj ET
+BT /F1 11 Tf 533.92 292.29 Td (clock) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 291.79 Td (skew.) Tj ET
+BT /F1 11 Tf 45.00 278.79 Td (skew.) Tj ET
 0.118 0.227 0.541 rg
-BT /F2 11 Tf 34.00 273.69 Td (Application Layer: Reliability Lifecycle, Encapsulation & Modular Layout) Tj ET
+BT /F2 11 Tf 34.00 260.69 Td (Application Layer: Reliability Lifecycle, Encapsulation & Modular Layout) Tj ET
 0.118 0.227 0.541 rg
-36.50 261.49 3.20 3.20 re f
+36.50 248.49 3.20 3.20 re f
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 45.00 258.69 Td (Zero) Tj ET
+BT /F2 11 Tf 45.00 245.69 Td (Zero) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 71.90 258.69 Td (Loss) Tj ET
+BT /F2 11 Tf 71.90 245.69 Td (Loss) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 100.63 258.69 Td (\(Store-First) Tj ET
+BT /F2 11 Tf 100.63 245.69 Td (\(Store-First) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 162.96 258.69 Td (+) Tj ET
+BT /F2 11 Tf 162.96 245.69 Td (+) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 172.45 258.69 Td (Outbox) Tj ET
+BT /F2 11 Tf 172.45 245.69 Td (Outbox) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 214.00 258.69 Td (+) Tj ET
+BT /F2 11 Tf 214.00 245.69 Td (+) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 223.49 258.69 Td (Cursor) Tj ET
+BT /F2 11 Tf 223.49 245.69 Td (Cursor) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 262.60 258.69 Td (Replay\):) Tj ET
+BT /F2 11 Tf 262.60 245.69 Td (Replay\):) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 309.05 258.69 Td (Clients) Tj ET
+BT /F1 11 Tf 309.05 245.69 Td (Clients) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 345.73 258.69 Td (generate) Tj ET
+BT /F1 11 Tf 345.73 245.69 Td (generate) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 392.20 258.69 Td (a) Tj ET
+BT /F1 11 Tf 392.20 245.69 Td (a) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 401.38 258.69 Td (UUID) Tj ET
+BT /F1 11 Tf 401.38 245.69 Td (UUID) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 431.32 258.69 Td (per) Tj ET
+BT /F1 11 Tf 431.32 245.69 Td (per) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 450.27 258.69 Td (message) Tj ET
+BT /F1 11 Tf 450.27 245.69 Td (message) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 497.96 258.69 Td (in) Tj ET
+BT /F1 11 Tf 497.96 245.69 Td (in) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 509.57 258.69 Td (an) Tj ET
+BT /F1 11 Tf 509.57 245.69 Td (an) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 245.19 Td (unacked) Tj ET
+BT /F1 11 Tf 45.00 232.19 Td (unacked) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 89.64 245.19 Td (outbox) Tj ET
+BT /F1 11 Tf 89.64 232.19 Td (outbox) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 125.72 245.19 Td (\() Tj ET
+BT /F1 11 Tf 125.72 232.19 Td (\() Tj ET
 0.945 0.961 0.976 rg
-128.38 242.89 68.00 12.20 re f
+128.38 229.89 68.00 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 129.38 245.19 Td (sending...) Tj ET
+BT /F3 11 Tf 129.38 232.19 Td (sending...) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 195.38 245.19 Td (\).) Tj ET
+BT /F1 11 Tf 195.38 232.19 Td (\).) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 205.16 245.19 Td (The) Tj ET
+BT /F1 11 Tf 205.16 232.19 Td (The) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 227.17 245.19 Td (server) Tj ET
+BT /F1 11 Tf 227.17 232.19 Td (server) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 260.79 245.19 Td (commits) Tj ET
+BT /F1 11 Tf 260.79 232.19 Td (commits) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 304.79 245.19 Td (the) Tj ET
+BT /F1 11 Tf 304.79 232.19 Td (the) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 323.14 245.19 Td (message) Tj ET
+BT /F1 11 Tf 323.14 232.19 Td (message) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 370.82 245.19 Td (and) Tj ET
+BT /F1 11 Tf 370.82 232.19 Td (and) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 392.23 245.19 Td (monotonic) Tj ET
+BT /F1 11 Tf 392.23 232.19 Td (monotonic) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 446.03 245.19 Td (per-recipient) Tj ET
+BT /F1 11 Tf 446.03 232.19 Td (per-recipient) Tj ET
 0.945 0.961 0.976 rg
-44.00 229.39 61.40 12.20 re f
+44.00 216.39 61.40 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 45.00 231.69 Td (inbox.seq) Tj ET
+BT /F3 11 Tf 45.00 218.69 Td (inbox.seq) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 107.46 231.69 Td (rows) Tj ET
+BT /F1 11 Tf 107.46 218.69 Td (rows) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 133.74 231.69 Td (in) Tj ET
+BT /F1 11 Tf 133.74 218.69 Td (in) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 145.35 231.69 Td (SQLite) Tj ET
+BT /F1 11 Tf 145.35 218.69 Td (SQLite) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 182.04 231.69 Td (before) Tj ET
+BT /F2 11 Tf 182.04 218.69 Td (before) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 218.71 231.69 Td (returning) Tj ET
+BT /F1 11 Tf 218.71 218.69 Td (returning) Tj ET
 0.945 0.961 0.976 rg
-264.18 229.39 48.20 12.20 re f
+264.18 216.39 48.20 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 265.18 231.69 Td (ACK\(id\)) Tj ET
+BT /F3 11 Tf 265.18 218.69 Td (ACK\(id\)) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 311.38 231.69 Td (.) Tj ET
+BT /F1 11 Tf 311.38 218.69 Td (.) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 317.49 231.69 Td (Reconnecting) Tj ET
+BT /F1 11 Tf 317.49 218.69 Td (Reconnecting) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 387.80 231.69 Td (clients) Tj ET
+BT /F1 11 Tf 387.80 218.69 Td (clients) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 422.04 231.69 Td (send) Tj ET
+BT /F1 11 Tf 422.04 218.69 Td (send) Tj ET
 0.945 0.961 0.976 rg
-447.94 229.39 94.40 12.20 re f
+447.94 216.39 94.40 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 448.94 231.69 Td (SYNC\(last_seq\)) Tj ET
+BT /F3 11 Tf 448.94 218.69 Td (SYNC\(last_seq\)) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 544.40 231.69 Td (to) Tj ET
+BT /F1 11 Tf 544.40 218.69 Td (to) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 218.19 Td (replay) Tj ET
+BT /F1 11 Tf 45.00 205.19 Td (replay) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 78.01 218.19 Td (missed) Tj ET
+BT /F1 11 Tf 78.01 205.19 Td (missed) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 115.91 218.19 Td (entries) Tj ET
+BT /F1 11 Tf 115.91 205.19 Td (entries) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 151.98 218.19 Td (automatically.) Tj ET
+BT /F1 11 Tf 151.98 205.19 Td (automatically.) Tj ET
 0.118 0.227 0.541 rg
-36.50 204.89 3.20 3.20 re f
+36.50 191.89 3.20 3.20 re f
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 45.00 202.09 Td (Zero) Tj ET
+BT /F2 11 Tf 45.00 189.09 Td (Zero) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 71.90 202.09 Td (Duplication) Tj ET
+BT /F2 11 Tf 71.90 189.09 Td (Duplication) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 134.85 202.09 Td (&) Tj ET
+BT /F2 11 Tf 134.85 189.09 Td (&) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 145.85 202.09 Td (Safe) Tj ET
+BT /F2 11 Tf 145.85 189.09 Td (Safe) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 172.14 202.09 Td (Encapsulation:) Tj ET
+BT /F2 11 Tf 172.14 189.09 Td (Encapsulation:) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 254.04 202.09 Td (SQLite) Tj ET
+BT /F1 11 Tf 254.04 189.09 Td (SQLite) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 290.73 202.09 Td (enforces) Tj ET
+BT /F1 11 Tf 290.73 189.09 Td (enforces) Tj ET
 0.945 0.961 0.976 rg
-334.97 199.79 94.40 12.20 re f
+334.97 186.79 94.40 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 335.97 202.09 Td (UNIQUE\(sender,) Tj ET
+BT /F3 11 Tf 335.97 189.09 Td (UNIQUE\(sender,) Tj ET
 0.945 0.961 0.976 rg
-433.97 199.79 68.00 12.20 re f
+433.97 186.79 68.00 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 434.97 202.09 Td (client_id\)) Tj ET
+BT /F3 11 Tf 434.97 189.09 Td (client_id\)) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 504.03 202.09 Td (so) Tj ET
+BT /F1 11 Tf 504.03 189.09 Td (so) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 518.70 202.09 Td (retries) Tj ET
+BT /F1 11 Tf 518.70 189.09 Td (retries) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 188.59 Td (re-ack) Tj ET
+BT /F1 11 Tf 45.00 175.59 Td (re-ack) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 78.62 188.59 Td (without) Tj ET
+BT /F1 11 Tf 78.62 175.59 Td (without) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 116.52 188.59 Td (duplicating,) Tj ET
+BT /F1 11 Tf 116.52 175.59 Td (duplicating,) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 175.22 188.59 Td (while) Tj ET
+BT /F1 11 Tf 175.22 175.59 Td (while) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 203.33 188.59 Td (clients) Tj ET
+BT /F1 11 Tf 203.33 175.59 Td (clients) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 237.57 188.59 Td (filter) Tj ET
+BT /F1 11 Tf 237.57 175.59 Td (filter) Tj ET
 0.945 0.961 0.976 rg
-260.40 186.29 21.80 12.20 re f
+260.40 173.29 21.80 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 261.40 188.59 Td (seq) Tj ET
+BT /F3 11 Tf 261.40 175.59 Td (seq) Tj ET
 0.945 0.961 0.976 rg
-286.80 186.29 15.20 12.20 re f
+286.80 173.29 15.20 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 287.80 188.59 Td (<=) Tj ET
+BT /F3 11 Tf 287.80 175.59 Td (<=) Tj ET
 0.945 0.961 0.976 rg
-306.60 186.29 41.60 12.20 re f
+306.60 173.29 41.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 307.60 188.59 Td (cursor) Tj ET
+BT /F3 11 Tf 307.60 175.59 Td (cursor) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 347.20 188.59 Td (.) Tj ET
+BT /F1 11 Tf 347.20 175.59 Td (.) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 353.32 188.59 Td (UTF-8) Tj ET
+BT /F1 11 Tf 353.32 175.59 Td (UTF-8) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 387.54 188.59 Td (frames) Tj ET
+BT /F1 11 Tf 387.54 175.59 Td (frames) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 424.21 188.59 Td (render) Tj ET
+BT /F1 11 Tf 424.21 175.59 Td (render) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 459.06 188.59 Td (strictly) Tj ET
+BT /F1 11 Tf 459.06 175.59 Td (strictly) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 493.28 188.59 Td (via) Tj ET
+BT /F1 11 Tf 493.28 175.59 Td (via) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 510.40 188.59 Td (DOM) Tj ET
+BT /F1 11 Tf 510.40 175.59 Td (DOM) Tj ET
 0.945 0.961 0.976 rg
-44.00 172.79 74.60 12.20 re f
+44.00 159.79 74.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 45.00 175.09 Td (textContent) Tj ET
+BT /F3 11 Tf 45.00 162.09 Td (textContent) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 120.66 175.09 Td (\(never) Tj ET
+BT /F1 11 Tf 120.66 162.09 Td (\(never) Tj ET
 0.945 0.961 0.976 rg
-153.89 172.79 61.40 12.20 re f
+153.89 159.79 61.40 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 154.89 175.09 Td (innerHTML) Tj ET
+BT /F3 11 Tf 154.89 162.09 Td (innerHTML) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 214.29 175.09 Td (\),) Tj ET
+BT /F1 11 Tf 214.29 162.09 Td (\),) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 224.07 175.09 Td (preserving) Tj ET
+BT /F1 11 Tf 224.07 162.09 Td (preserving) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 278.47 175.09 Td (Arabic,) Tj ET
+BT /F1 11 Tf 278.47 162.09 Td (Arabic,) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 315.76 175.09 Td (quotes,) Tj ET
+BT /F1 11 Tf 315.76 162.09 Td (quotes,) Tj ET
 0.945 0.961 0.976 rg
-353.90 172.79 54.80 12.20 re f
+353.90 159.79 54.80 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 354.90 175.09 Td ({braces}) Tj ET
+BT /F3 11 Tf 354.90 162.09 Td ({braces}) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 407.70 175.09 Td (,) Tj ET
+BT /F1 11 Tf 407.70 162.09 Td (,) Tj ET
 0.945 0.961 0.976 rg
-412.82 172.79 8.60 12.20 re f
+412.82 159.79 8.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 413.82 175.09 Td (|) Tj ET
+BT /F3 11 Tf 413.82 162.09 Td (|) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 420.42 175.09 Td (,) Tj ET
+BT /F1 11 Tf 420.42 162.09 Td (,) Tj ET
 0.945 0.961 0.976 rg
-425.53 172.79 8.60 12.20 re f
+425.53 159.79 8.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 426.53 175.09 Td (\\) Tj ET
+BT /F3 11 Tf 426.53 162.09 Td (\\) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 433.13 175.09 Td (,) Tj ET
+BT /F1 11 Tf 433.13 162.09 Td (,) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 439.25 175.09 Td (literal) Tj ET
+BT /F1 11 Tf 439.25 162.09 Td (literal) Tj ET
 0.945 0.961 0.976 rg
-467.59 172.79 15.20 12.20 re f
+467.59 159.79 15.20 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 468.59 175.09 Td (\\n) Tj ET
+BT /F3 11 Tf 468.59 162.09 Td (\\n) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 481.79 175.09 Td (,) Tj ET
+BT /F1 11 Tf 481.79 162.09 Td (,) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 487.90 175.09 Td (and) Tj ET
+BT /F1 11 Tf 487.90 162.09 Td (and) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 509.31 175.09 Td (multiline) Tj ET
+BT /F1 11 Tf 509.31 162.09 Td (multiline) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 161.59 Td (breaks.) Tj ET
+BT /F1 11 Tf 45.00 148.59 Td (breaks.) Tj ET
 0.118 0.227 0.541 rg
-36.50 148.29 3.20 3.20 re f
+36.50 135.29 3.20 3.20 re f
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 45.00 145.49 Td (Modular) Tj ET
+BT /F2 11 Tf 45.00 132.49 Td (Modular) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 90.84 145.49 Td (Repository) Tj ET
+BT /F2 11 Tf 90.84 132.49 Td (Repository) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 11 Tf 151.35 145.49 Td (Architecture:) Tj ET
+BT /F2 11 Tf 151.35 132.49 Td (Architecture:) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 222.86 145.49 Td (Responsibilities) Tj ET
+BT /F1 11 Tf 222.86 132.49 Td (Responsibilities) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 302.32 145.49 Td (are) Tj ET
+BT /F1 11 Tf 302.32 132.49 Td (are) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 321.28 145.49 Td (cleanly) Tj ET
+BT /F1 11 Tf 321.28 132.49 Td (cleanly) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 358.57 145.49 Td (isolated) Tj ET
+BT /F1 11 Tf 358.57 132.49 Td (isolated) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 399.53 145.49 Td (across) Tj ET
+BT /F1 11 Tf 399.53 132.49 Td (across) Tj ET
 0.945 0.961 0.976 rg
-433.98 143.19 68.00 12.20 re f
+433.98 130.19 68.00 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 434.98 145.49 Td (server/net) Tj ET
+BT /F3 11 Tf 434.98 132.49 Td (server/net) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 504.04 145.49 Td (\(sockets,) Tj ET
+BT /F1 11 Tf 504.04 132.49 Td (\(sockets,) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 131.99 Td (heartbeat,) Tj ET
+BT /F1 11 Tf 45.00 118.99 Td (heartbeat,) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 97.59 131.99 Td (protocol) Tj ET
+BT /F1 11 Tf 97.59 118.99 Td (protocol) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 139.78 131.99 Td (bridge\),) Tj ET
+BT /F1 11 Tf 139.78 118.99 Td (bridge\),) Tj ET
 0.945 0.961 0.976 rg
-179.12 129.69 74.60 12.20 re f
+179.12 116.69 74.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 180.12 131.99 Td (server/chat) Tj ET
+BT /F3 11 Tf 180.12 118.99 Td (server/chat) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 255.78 131.99 Td (\(protocol-agnostic) Tj ET
+BT /F1 11 Tf 255.78 118.99 Td (\(protocol-agnostic) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 346.26 131.99 Td (router\),) Tj ET
+BT /F1 11 Tf 346.26 118.99 Td (router\),) Tj ET
 0.945 0.961 0.976 rg
-383.77 129.69 94.40 12.20 re f
+383.77 116.69 94.40 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 384.77 131.99 Td (server/storage) Tj ET
+BT /F3 11 Tf 384.77 118.99 Td (server/storage) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 480.23 131.99 Td (\(SQLite) Tj ET
+BT /F1 11 Tf 480.23 118.99 Td (\(SQLite) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 520.57 131.99 Td (WAL\),) Tj ET
+BT /F1 11 Tf 520.57 118.99 Td (WAL\),) Tj ET
 0.945 0.961 0.976 rg
-44.00 116.19 94.40 12.20 re f
+44.00 103.19 94.40 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 45.00 118.49 Td (server/metrics) Tj ET
+BT /F3 11 Tf 45.00 105.49 Td (server/metrics) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 140.46 118.49 Td (\(collector) Tj ET
+BT /F1 11 Tf 140.46 105.49 Td (\(collector) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 188.13 118.49 Td (&) Tj ET
+BT /F1 11 Tf 188.13 105.49 Td (&) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 198.53 118.49 Td (SSE) Tj ET
+BT /F1 11 Tf 198.53 105.49 Td (SSE) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 223.60 118.49 Td (dashboard\),) Tj ET
+BT /F1 11 Tf 223.60 105.49 Td (dashboard\),) Tj ET
 0.945 0.961 0.976 rg
-284.35 116.19 68.00 12.20 re f
+284.35 103.19 68.00 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 285.35 118.49 Td (protocols/) Tj ET
+BT /F3 11 Tf 285.35 105.49 Td (protocols/) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 354.41 118.49 Td (\(codecs) Tj ET
+BT /F1 11 Tf 354.41 105.49 Td (\(codecs) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 395.98 118.49 Td (A) Tj ET
+BT /F1 11 Tf 395.98 105.49 Td (A) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 406.37 118.49 Td (&) Tj ET
+BT /F1 11 Tf 406.37 105.49 Td (&) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 416.77 118.49 Td (B\),) Tj ET
+BT /F1 11 Tf 416.77 105.49 Td (B\),) Tj ET
 0.945 0.961 0.976 rg
-432.88 116.19 48.20 12.20 re f
+432.88 103.19 48.20 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 433.88 118.49 Td (client/) Tj ET
+BT /F3 11 Tf 433.88 105.49 Td (client/) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 483.14 118.49 Td (\(responsive) Tj ET
+BT /F1 11 Tf 483.14 105.49 Td (\(responsive) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 543.05 118.49 Td (UI\),) Tj ET
+BT /F1 11 Tf 543.05 105.49 Td (UI\),) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 45.00 104.99 Td (and) Tj ET
+BT /F1 11 Tf 45.00 91.99 Td (and) Tj ET
 0.945 0.961 0.976 rg
-65.41 102.69 41.60 12.20 re f
+65.41 89.69 41.60 12.20 re f
 0.059 0.090 0.165 rg
-BT /F3 11 Tf 66.41 104.99 Td (tools/) Tj ET
+BT /F3 11 Tf 66.41 91.99 Td (tools/) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 109.06 104.99 Td (\(load) Tj ET
+BT /F1 11 Tf 109.06 91.99 Td (\(load) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 11 Tf 136.57 104.99 Td (bots\).) Tj ET
+BT /F1 11 Tf 136.57 91.99 Td (bots\).) Tj ET
 0.50 w 34.00 28.00 m 561.28 28.00 l S
 0.392 0.455 0.545 rg
 BT /F1 11 Tf 34.00 16.00 Td (CSEN 503 - Real-Time Client-Server Messaging System) Tj ET
@@ -3251,14 +3253,14 @@ xref
 0000000208 00000 n 
 0000000303 00000 n 
 0000000373 00000 n 
-0000033118 00000 n 
-0000033270 00000 n 
-0000064798 00000 n 
-0000064950 00000 n 
-0000102925 00000 n 
-0000103078 00000 n 
+0000033253 00000 n 
+0000033405 00000 n 
+0000064933 00000 n 
+0000065085 00000 n 
+0000103060 00000 n 
+0000103213 00000 n 
 trailer
 << /Size 12 /Root 11 0 R >>
 startxref
-103128
+103263
 %%EOF
