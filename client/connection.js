@@ -154,6 +154,7 @@ window.ChatApp = window.ChatApp || {};
         case 'joined':
           this.isJoinedOnSocket = true;
           this.state.setMyUser(msg.user);
+          this.state.restoreOutbox();
           if (this.credentials) this.credentials.mode = 'login';
           if (Array.isArray(msg.users)) this.state.updateOnlineUsers(msg.users);
           this.cb.onJoined(msg.user);
