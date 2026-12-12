@@ -122,6 +122,7 @@ window.ChatApp = window.ChatApp || {};
       if (!pending) return false;
       pending.msgRef.status = 'sent ✓';
       this.outbox.delete(id);
+      this.persistOutbox();
       return true;
     }
      
