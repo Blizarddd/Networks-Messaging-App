@@ -222,8 +222,7 @@ class SqliteStore {
                 ok: false,
                 code: 'GROUP_TOO_SMALL',
                 text: 'A group must include at least 3 members (including you)',
-            };
-            
+            };      
         }
         const unknown = uniqueMembers.filter((m) => !this.stmtGetUser.get(m));
         if (unknown.length > 0) {
