@@ -223,8 +223,13 @@ class SqliteStore {
                 code: 'GROUP_TOO_SMALL',
                 text: 'A group must include at least 3 members (including you)',
             };
+            
         }
-
+        const unknown = uniqueMembers.filter((m) => !this.stmtGetUser.get(m));
+        if (unknown.length > 0) {
+            return { ok: false, code: 'UNKNOWN_MEMBER', text: `Not registered: ${unknown.join(', ')}` };
+        }
+        
         this.db.exec('BEGIN IMMEDIATE');
         try {
             this.stmtInsertGroup.run(groupId, creator, Date.now());
