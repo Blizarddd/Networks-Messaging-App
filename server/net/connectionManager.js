@@ -5,6 +5,7 @@ const { encodeFrame, getProtocolLabel } = require('./protocolBridge');
 
 const HEARTBEAT_INTERVAL_MS = 2000;
 const HEARTBEAT_TIMEOUT_MS = 6000;
+const MAX_SEND_BUFFER_BYTES = 4 * 1024 * 1024;
 
 function normalizeIp(rawIp) {
     return String(rawIp || '').replace(/^::ffff:/, '');
@@ -119,6 +120,10 @@ class ConnectionManager {
 
     safeSend(conn, messageObj) {
         if (!conn || !conn.ws || conn.ws.readyState !== WebSocket.OPEN) return false;
+        if (conn.ws.bufferedAmount > MAX_SEND_BUFFER_BYTES) {
+            this.removeConnection(conn.connId, 'send buffer overflow');
+            return false;
+        }
         try {
             const wireFrame = encodeFrame(conn.protoKey, messageObj);
             conn.ws.send(wireFrame);
