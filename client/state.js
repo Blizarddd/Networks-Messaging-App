@@ -113,6 +113,7 @@ window.ChatApp = window.ChatApp || {};
       }
 
       this.outbox.set(id, { id, to, body, ts, msgRef: msgRecord });
+      this.persistOutbox();
       return msgRecord;
     }
 
@@ -123,7 +124,27 @@ window.ChatApp = window.ChatApp || {};
       this.outbox.delete(id);
       return true;
     }
+     
+    persistOutbox() {
+      if (!this.myUser) return;
+      const plain = Array.from(this.outbox.values()).map(({ id, to, body, ts }) => ({ id, to, body, ts }));
+      try { sessionStorage.setItem('csen503_outbox_' + this.myUser, JSON.stringify(plain)); } catch (_) {}
+    }
 
+     restoreOutbox() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('csen503_outbox_' + this.myUser) || '[]');
+        for (const m of saved) {
+          if (this.outbox.has(m.id)) continue;
+          this.ensurePeer(m.to);
+          const rec = { id: m.id, seq: null, from: this.myUser, to: m.to, body: m.body, ts: m.ts, status: 'sending...' };
+          this.chatsByPeer.get(m.to).push(rec);
+          this.seenIds.add(`${this.myUser}:${m.id}`);
+          this.outbox.set(m.id, { id: m.id, to: m.to, body: m.body, ts: m.ts, msgRef: rec });
+        }
+      } catch (_) {}
+    }
+    
     receiveDelivery(dlv) {
       const seq = Number(dlv.seq);
       const dedupKey = `${dlv.from}:${dlv.id}`;
