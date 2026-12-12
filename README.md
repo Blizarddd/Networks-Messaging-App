@@ -78,7 +78,13 @@ Networks-Messaging-App/
 ```powershell
 node tools/benchmark.js
 ```
-Runs 30+ samples per condition measuring Protocol A vs B overhead/latency, 2→16 client scalability, and SQLite WAL vs In-Memory persistence cost while verifying **0 lost** and **0 duplicated** messages.
+RRuns 30+ samples per condition measuring Protocol A vs B overhead/latency, 2→16 client scalability, SQLite WAL vs In-Memory persistence cost, and group fan-out latency (3 vs 10 members), while verifying **0 lost** and **0 duplicated** messages.
+
+**Benchmark notes**
+- Experiments 1 and 2 use an in-memory SQLite database; experiment 3 uses a temporary disk file.
+- The bots join as guests (no password). The group test registers its bots after they connect, because groups only accept registered users.
+- `node:sqlite` prints an "ExperimentalWarning" when the benchmark or server starts. This is expected.
+- Latencies vary from run to run; wire sizes (bytes per frame) are deterministic.
 
 ## 7. Team & Ownership
 - **Ziad Ahmed (`64-16064` — `@Blizarddd`):** Server networking (`ws` over TCP, `0.0.0.0` LAN binding, QR discovery, 2s/6s heartbeat, closed-socket handling, live SSE `/metrics` dashboard), resilient client reconnect engine, plus completion of Member 4's SQLite/Auth/Groups/Benchmark/Docs deliverables.
