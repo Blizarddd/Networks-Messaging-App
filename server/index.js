@@ -47,12 +47,33 @@ server.listen(PORT, HOST, () => {
   printStartupBanner(PORT);
 });
 
+let shuttingDown = false;
 function shutdown() {
-  console.log('\n[SHUTDOWN] Closing server and SQLite database...');
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log('\n[SHUTDOWN] Closing server, active sockets, and SQLite database...');
   connManager.stopHeartbeat();
   httpHandler.closeSse();
+
+  // Force-close active WebSocket and HTTP keep-alive sockets so port 3000 frees immediately
+  for (const client of wss.clients) {
+    try {
+      client.terminate();
+    } catch (_) {}
+  }
+  if (typeof server.closeAllConnections === 'function') {
+    server.closeAllConnections();
+  }
+
+  const forceExit = setTimeout(() => {
+    store.close();
+    process.exit(0);
+  }, 300);
+  forceExit.unref();
+
   wss.close(() => {
     server.close(() => {
+      clearTimeout(forceExit);
       store.close();
       process.exit(0);
     });

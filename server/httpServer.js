@@ -143,7 +143,10 @@ function createHttpHandler({ metrics, connManager, port = 3000 }) {
 
       const ext = path.extname(safePath).toLowerCase();
       const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-      res.writeHead(200, { 'Content-Type': contentType });
+      res.writeHead(200, {
+        'Content-Type': contentType,
+        'Cache-Control': 'no-cache',
+      });
       res.end(content);
     });
   }
