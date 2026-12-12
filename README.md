@@ -80,7 +80,8 @@ node tools/benchmark.js
 ```
 Runs 30+ samples per condition measuring Protocol A vs B overhead/latency, 2→16 client scalability, and SQLite WAL vs In-Memory persistence cost while verifying **0 lost** and **0 duplicated** messages.
 
-## 7. Team Ownership
-- **Member 1 — Ziad Ahmed Ramadan Mohammed (`@Blizarddd`):** Server networking (`ws` over TCP, `0.0.0.0` LAN binding, QR discovery, 2s/6s heartbeat, graceful closed-socket cleanup, live SSE `/metrics` dashboard), resilient client reconnect engine, plus completion of Member 4's SQLite/Auth/Groups/Benchmark/Docs deliverables.
-- **Member 2 — Yassin Hatem (`@yassinhatem007`):** Application-layer Protocols A (JSON) & B (Pipe-Delimited Text) codecs and protocol selector.
-- **Member 3 (`@khaledibraheem120-pixel`):** Mobile web client layout, styles, state, and QR modal.
+## 7. Team & Ownership
+- **Ziad Ahmed (`64-16064` — `@Blizarddd`):** Server networking (`ws` over TCP, `0.0.0.0` LAN binding, QR discovery, 2s/6s heartbeat, closed-socket handling, live SSE `/metrics` dashboard), resilient client reconnect engine, plus completion of Member 4's SQLite/Auth/Groups/Benchmark/Docs deliverables.
+- **Yassin Hatem (`64-16831` — `@yassinhatem007`):** Application-layer Protocols A (JSON) & B (Pipe-Delimited Text) codecs and protocol selector.
+- **Khaled (`64-12407` — `@khaledibraheem120-pixel`):** Mobile web client layout, responsive styles, state management, and QR modal.
+- **Mahmoud Nasr (`61-5880` — `@nasr141`):** Assigned Member 4 scope.
