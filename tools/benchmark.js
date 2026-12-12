@@ -224,6 +224,29 @@ async function measureStorageMode(mode, samples = 35) {
     await srv.close();
     return stats(latencies);
 }
+async function measureGroupSize(memberCount, samples = 35) {
+    const srv = await startTempServer(true);
+    const names = Array.from({ length: memberCount }, (_, i) => `gm_${i}`);
+    const bots = [];
+    for (const n of names) bots.push(await connectBot(srv.port, n, 'a'));
+    for (const n of names) srv.store.registerUser(n, 'pass1234');
+    const made = srv.store.createGroup('bench', names, names[0]);
+    if (!made.ok) throw new Error(made.text);
+    const latencies = [];
+       
+    for (let i = 0; i < samples; i++) {
+        const id = `grp_${memberCount}_${i}`, t0 = performance.now();
+        const arrived = bots.slice(1).map((b) => new Promise((resolve) =>
+            b.onDelivery((d) => { if (d.id === id) resolve(); })));
+        bots[0].send(made.group.id, id, PAYLOAD_100B);
+        await Promise.all(arrived); 
+        if (i >= 5) latencies.push(performance.now() - t0); 
+    }
+    
+    for (const b of bots) b.ws.close();
+    await srv.close();
+    return stats(latencies);
+}
 
 (async () => {
     console.log('Running CSEN 503 Automated Reliability & Performance Suite (N=30 samples/condition)...\n');
@@ -250,5 +273,12 @@ async function measureStorageMode(mode, samples = 35) {
     console.table([
         { Storage: 'Persistent SQLite (Disk WAL)', 'Mean (ms)': diskRes.mean, 'Min (ms)': diskRes.min, 'Max (ms)': diskRes.max, 'SD (ms)': diskRes.sd },
         { Storage: 'In-Memory Store (No Disk I/O)', 'Mean (ms)': memRes.mean, 'Min (ms)': memRes.min, 'Max (ms)': memRes.max, 'SD (ms)': memRes.sd },
+    ]);
+      console.log('\n=== 3b. GROUP SIZE: fan-out latency to the LAST member (N=30) ===');
+    const g3 = await measureGroupSize(3);
+    const g10 = await measureGroupSize(10);
+    console.table([
+        { 'Group size': 3, 'Mean (ms)': g3.mean, 'Min (ms)': g3.min, 'Max (ms)': g3.max, 'SD (ms)': g3.sd },
+        { 'Group size': 10, 'Mean (ms)': g10.mean, 'Min (ms)': g10.min, 'Max (ms)': g10.max, 'SD (ms)': g10.sd },
     ]);
 })();
